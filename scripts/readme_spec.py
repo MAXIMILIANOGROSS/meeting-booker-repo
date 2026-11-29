@@ -29,10 +29,10 @@ def _extra(l):
     return out
 
 
-B = [("https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest", "Mac · Windows", "0D96F6", "apple"), ("https://github.com/MAXIMILIANOGROSS/meeting-booker-repo", "GitHub", "181717", "github"), ("https://freehire.me", "freehire.me", "2BFF88", None), ("https://ollama.com", "Ollama", "000000", "ollama")]
+B = [("https://github.com/maximiliano-olmos-developer/meeting-booker-repo/releases/latest", "Mac · Windows", "0D96F6", "apple"), ("https://github.com/maximiliano-olmos-developer/meeting-booker-repo", "GitHub", "181717", "github"), ("https://freehire.me", "freehire.me", "2BFF88", None), ("https://ollama.com", "Ollama", "000000", "ollama")]
 LIC = {"es": "Licencia MIT. Creado por {me}.", "en": "MIT License. Created by {me}.", "de": "MIT-Lizenz. Erstellt von {me}.", "pt": "Licença MIT. Criado por {me}.",
        "zh": "MIT 许可。由 {me} 创建。", "pl": "Licencja MIT. Stworzone przez {me}.", "ru": "Лицензия MIT. Создано {me}."}
-CMD = "git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git\ncd meeting-booker-repo\nnpm install\ncp .env.example .env\nollama pull qwen2.5:7b\nnpm start          # http://localhost:3000"
+CMD = "git clone https://github.com/maximiliano-olmos-developer/meeting-booker-repo.git\ncd meeting-booker-repo\nnpm install\ncp .env.example .env\nollama pull qwen2.5:7b\nnpm start          # http://localhost:3000"
 SPEC = dict(main="es", ui="docs/assets/ui", title=["BOOKER", "BRODY"], private=False, org="Island Crew",
  imgs=[A + "hero-paisaje.jpg", SH + "leads.jpg", SH + "cv.jpg", A + "hero-marte.jpg", SH + "approve.jpg"],
  gallery=[SH + "leads.jpg", SH + "approve.jpg", SH + "replies.jpg", SH + "meets.jpg", SH + "cv.jpg", SH + "ajustes.jpg", A + "hero-booker.png", "public/assets/booker-brody/mascot/booker-celebrando-360.webp"],

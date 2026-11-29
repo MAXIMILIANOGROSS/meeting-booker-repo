@@ -43,7 +43,7 @@ Necesitas [Node.js 22 (LTS)](https://nodejs.org) (mínimo 20.16) y una de estas 
 - **IA en la nube** (de pago): una clave de API y `PROVIDER=anthropic` en `.env`.
 
 ```bash
-git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git
+git clone https://github.com/maximiliano-olmos-developer/meeting-booker-repo.git
 cd meeting-booker-repo
 npm install
 cp .env.example .env

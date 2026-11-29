@@ -11,7 +11,7 @@
 
 <h3>Find companies that are hiring, draft the message, build a CV tailored to each job offer and book the meeting. You approve and send. It runs on your computer.</h3>
 
-<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/Download%20the%20app-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="Download the app"></a> <a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Code"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Job%20offers-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Job offers"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Local AI"></a>
+<a href="https://github.com/maximiliano-olmos-developer/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/Download%20the%20app-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="Download the app"></a> <a href="https://github.com/maximiliano-olmos-developer/meeting-booker-repo"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Code"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Job%20offers-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Job offers"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/Local%20AI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Local AI"></a>
 
 <img src="docs/assets/ui/ticker-en.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -180,7 +180,7 @@ flowchart LR
 ## 🚀 Get started
 
 ```bash
-git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git
+git clone https://github.com/maximiliano-olmos-developer/meeting-booker-repo.git
 cd meeting-booker-repo
 npm install
 cp .env.example .env
@@ -197,8 +197,8 @@ npm start          # http://localhost:3000
 
 ## 🔗 Links
 
-- [Download the app](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest)
-- [Code](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo)
+- [Download the app](https://github.com/maximiliano-olmos-developer/meeting-booker-repo/releases/latest)
+- [Code](https://github.com/maximiliano-olmos-developer/meeting-booker-repo)
 - [Job offers](https://freehire.me)
 - [Local AI](https://ollama.com)
 

@@ -11,7 +11,7 @@
 
 <h3>找到正在招聘的公司，起草消息，为每个职位定制简历，并预约会面。由你批准并发送。在你自己的电脑上运行。</h3>
 
-<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%BA%94%E7%94%A8-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="下载应用"></a> <a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/%E4%BB%A3%E7%A0%81-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="代码"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/%E8%81%8C%E4%BD%8D%E6%9D%A5%E6%BA%90-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="职位来源"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%20AI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="本地 AI"></a>
+<a href="https://github.com/maximiliano-olmos-developer/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E5%BA%94%E7%94%A8-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="下载应用"></a> <a href="https://github.com/maximiliano-olmos-developer/meeting-booker-repo"><img src="https://img.shields.io/badge/%E4%BB%A3%E7%A0%81-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="代码"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/%E8%81%8C%E4%BD%8D%E6%9D%A5%E6%BA%90-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="职位来源"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%20AI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="本地 AI"></a>
 
 <img src="docs/assets/ui/ticker-zh.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -180,7 +180,7 @@ flowchart LR
 ## 🚀 快速开始
 
 ```bash
-git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git
+git clone https://github.com/maximiliano-olmos-developer/meeting-booker-repo.git
 cd meeting-booker-repo
 npm install
 cp .env.example .env
@@ -197,8 +197,8 @@ npm start          # http://localhost:3000
 
 ## 🔗 链接
 
-- [下载应用](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest)
-- [代码](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo)
+- [下载应用](https://github.com/maximiliano-olmos-developer/meeting-booker-repo/releases/latest)
+- [代码](https://github.com/maximiliano-olmos-developer/meeting-booker-repo)
 - [职位来源](https://freehire.me)
 - [本地 AI](https://ollama.com)
 

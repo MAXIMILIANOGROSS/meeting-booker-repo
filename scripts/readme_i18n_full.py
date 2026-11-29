@@ -4,7 +4,7 @@ import os
 B = "public/assets/booker-brody/"
 MASCOT = f'<p align="center">\n  <img src="{B}brand/booker-original-1024.webp" width="220" alt="Booker">\n</p>\n\n<h1 align="center">Booker Brody</h1>\n'
 SCENES = f'<p align="center">\n  <img src="{B}scenes/portal.webp" width="240" alt="">\n  <img src="{B}scenes/oficina.webp" width="240" alt="">\n  <img src="{B}scenes/escribiendo.webp" width="240" alt="">\n</p>\n'
-INSTALL = "```bash\ngit clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git\ncd meeting-booker-repo\nnpm install\ncp .env.example .env\nnpm start\n```\n"
+INSTALL = "```bash\ngit clone https://github.com/maximiliano-olmos-developer/meeting-booker-repo.git\ncd meeting-booker-repo\nnpm install\ncp .env.example .env\nnpm start\n```\n"
 TESTS = "```bash\nnpm install\nnpm test         # {t}\nnpm run check    # {c}\n```\n"
 UNIV = f'<p align="center">\n  <img src="{B}mascot/booker-saludando-360.webp" height="150" alt="">\n  <img src="{B}mascot/booker-celebrando-360.webp" height="150" alt="">\n  <img src="{B}mascot/booker-vistas-640.webp" height="150" alt="">\n</p>\n'
 LI = "https://www.linkedin.com/in/maximiliano-olmos-sanchez/"
