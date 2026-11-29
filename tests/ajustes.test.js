@@ -16,7 +16,7 @@ test('ajustes: la clave se guarda con permisos 600 y nunca se devuelve entera', 
     const g = await (await fetch(base + '/api/settings')).json();
     assert.equal(g.provider, 'anthropic'); assert.equal(g.hasKey, true); assert.equal(g.keyHint, '....7890');
     const st = fs.statSync(path.join(dir, 'ajustes.json'));
-    assert.equal((st.mode & 0o777).toString(8), '600');
+    if (process.platform !== 'win32') assert.equal((st.mode & 0o777).toString(8), '600'); // Windows no usa permisos POSIX
   } finally { await app.stop(); }
 });
 test('ajustes: proveedor no valido da 400', async () => {
