@@ -8,7 +8,7 @@
 
 <h3>Находит компании, которые нанимают, пишет сообщение, создаёт резюме под каждую вакансию и назначает встречу. Ты одобряешь и отправляешь. Работает на твоём компьютере.</h3>
 
-<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/%D0%9A%D0%BE%D0%B4-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Код"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Вакансии"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Локальный ИИ"></a>
+<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="Скачать приложение"></a> <a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/%D0%9A%D0%BE%D0%B4-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Код"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Вакансии"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%98%D0%98-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Локальный ИИ"></a>
 
 <img src="docs/assets/ui/ticker-ru.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -194,6 +194,7 @@ npm start          # http://localhost:3000
 
 ## 🔗 Ссылки
 
+- [Скачать приложение](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest)
 - [Код](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo)
 - [Вакансии](https://freehire.me)
 - [Локальный ИИ](https://ollama.com)

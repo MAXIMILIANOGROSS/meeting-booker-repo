@@ -8,7 +8,7 @@
 
 <h3>Findet Firmen, die einstellen, schreibt die Nachricht, erstellt einen auf jede Stelle zugeschnittenen Lebenslauf und plant das Treffen. Du gibst frei und sendest. Läuft auf deinem Computer.</h3>
 
-<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Code"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Stellenangebote-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Stellenangebote"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/Lokale%20KI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Lokale KI"></a>
+<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/App%20herunterladen-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="App herunterladen"></a> <a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Code"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Stellenangebote-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Stellenangebote"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/Lokale%20KI-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="Lokale KI"></a>
 
 <img src="docs/assets/ui/ticker-de.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -194,6 +194,7 @@ npm start          # http://localhost:3000
 
 ## 🔗 Links
 
+- [App herunterladen](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest)
 - [Code](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo)
 - [Stellenangebote](https://freehire.me)
 - [Lokale KI](https://ollama.com)

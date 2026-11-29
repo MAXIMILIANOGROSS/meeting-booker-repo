@@ -29,7 +29,7 @@ def _extra(l):
     return out
 
 
-B = [("https://github.com/MAXIMILIANOGROSS/meeting-booker-repo", "GitHub", "181717", "github"), ("https://freehire.me", "freehire.me", "2BFF88", None), ("https://ollama.com", "Ollama", "000000", "ollama")]
+B = [("https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest", "Mac · Windows", "0D96F6", "apple"), ("https://github.com/MAXIMILIANOGROSS/meeting-booker-repo", "GitHub", "181717", "github"), ("https://freehire.me", "freehire.me", "2BFF88", None), ("https://ollama.com", "Ollama", "000000", "ollama")]
 LIC = {"es": "Licencia MIT. Creado por {me}.", "en": "MIT License. Created by {me}.", "de": "MIT-Lizenz. Erstellt von {me}.", "pt": "Licença MIT. Criado por {me}.",
        "zh": "MIT 许可。由 {me} 创建。", "pl": "Licencja MIT. Stworzone przez {me}.", "ru": "Лицензия MIT. Создано {me}."}
 CMD = "git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git\ncd meeting-booker-repo\nnpm install\ncp .env.example .env\nollama pull qwen2.5:7b\nnpm start          # http://localhost:3000"
@@ -119,8 +119,8 @@ TX = {
    gal=["1 · Лиды: карусель из 9 шагов", "2 · Одобрение: черновики готовы", "3 · Ответы: ИИ читает намерение", "4 · Встречи: календарь недели", "5 · Моё резюме: профиль, вакансия, резюме и отправка", "6 · Настройки: ИИ-движки и почта", "Booker, талисман", "Booker, талисман"],
    steps=["Установи [Node.js 22 (LTS)](https://nodejs.org) (минимум 20.16).", "Установи [Ollama](https://ollama.com) и скачай модель через <code>ollama pull qwen2.5:7b</code> (бесплатно и локально).", "Склонируй репозиторий, выполни <code>npm install</code> и скопируй <code>.env.example</code> в <code>.env</code>.", "Запусти через <code>npm start</code> и открой <code>http://localhost:3000</code>; для разработки — <code>npm run dev</code>."]),
 }
-LK = {"es": ["Código", "Ofertas", "IA local"], "en": ["Code", "Job offers", "Local AI"], "de": ["Code", "Stellenangebote", "Lokale KI"], "pt": ["Código", "Ofertas", "IA local"],
-      "zh": ["代码", "职位来源", "本地 AI"], "pl": ["Kod", "Oferty", "Lokalne AI"], "ru": ["Код", "Вакансии", "Локальный ИИ"]}
+LK = {"es": ["Descargar la app", "Código", "Ofertas", "IA local"], "en": ["Download the app", "Code", "Job offers", "Local AI"], "de": ["App herunterladen", "Code", "Stellenangebote", "Lokale KI"], "pt": ["Descarregar a app", "Código", "Ofertas", "IA local"],
+      "zh": ["下载应用", "代码", "职位来源", "本地 AI"], "pl": ["Pobierz aplikację", "Kod", "Oferty", "Lokalne AI"], "ru": ["Скачать приложение", "Код", "Вакансии", "Локальный ИИ"]}
 for l, d in TX.items():
     d["links"] = LK[l]; d["lic"] = LIC[l]; d["extra"] = _extra(l)
     SPEC["t"][l] = d

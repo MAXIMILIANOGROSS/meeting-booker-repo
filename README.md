@@ -8,7 +8,7 @@
 
 <h3>Encuentra empresas que contratan, redacta el mensaje, crea un CV a medida de cada oferta y agenda la reunión. Tú apruebas y envías. Funciona en tu ordenador.</h3>
 
-<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/C%C3%B3digo-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Código"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Ofertas-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Ofertas"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/IA%20local-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="IA local"></a>
+<a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest"><img src="https://img.shields.io/badge/Descargar%20la%20app-Mac%20%C2%B7%20Windows-0D96F6?style=for-the-badge&labelColor=07132D&logo=apple&logoColor=white" alt="Descargar la app"></a> <a href="https://github.com/MAXIMILIANOGROSS/meeting-booker-repo"><img src="https://img.shields.io/badge/C%C3%B3digo-GitHub-181717?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Código"></a> <a href="https://freehire.me"><img src="https://img.shields.io/badge/Ofertas-freehire.me-2BFF88?style=for-the-badge&labelColor=07132D" alt="Ofertas"></a> <a href="https://ollama.com"><img src="https://img.shields.io/badge/IA%20local-Ollama-000000?style=for-the-badge&labelColor=07132D&logo=ollama&logoColor=white" alt="IA local"></a>
 
 <img src="docs/assets/ui/ticker-es.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -194,6 +194,7 @@ npm start          # http://localhost:3000
 
 ## 🔗 Enlaces
 
+- [Descargar la app](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo/releases/latest)
 - [Código](https://github.com/MAXIMILIANOGROSS/meeting-booker-repo)
 - [Ofertas](https://freehire.me)
 - [IA local](https://ollama.com)
