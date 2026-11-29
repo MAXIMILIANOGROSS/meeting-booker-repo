@@ -82,7 +82,7 @@ Abre http://localhost:3000 (cambia el puerto con `PORT=3001 npm start`). Para de
 | Los botones no responden | Abre las herramientas del navegador (`Cmd+Opt+J`) → Console y mira el error en rojo. Recarga con `Cmd+Shift+R`. |
 | Aparece «No se pudo hablar con el servidor local» | `npm start` se ha parado. Vuelve a arrancarlo; los cambios no guardados se reintentan. |
 | «Ollama no está en marcha» | Abre la app Ollama y comprueba que descargaste el modelo (`ollama pull qwen2.5:7b`). |
-| «La IA no devolvió un JSON válido» | Pasa con modelos pequeños. Reintenta o usa un modelo mayor / Claude. |
+| «La IA no devolvió un JSON válido» | Pasa con modelos pequeños. Reintenta o usa un modelo mayor o la IA en la nube. |
 | «Falta SMTP_USER y SMTP_PASS» | Configura el correo en `.env` (ver arriba). |
 
 ## Pruebas
@@ -109,7 +109,7 @@ Sistema de diseño, paleta y lista de assets en [`DESIGN.md`](DESIGN.md).
 
 ## Límites conocidos
 
-- Un modelo local pequeño puede redactar peor que Claude: revisa siempre mensajes y CV antes de enviar.
+- Un modelo local pequeño puede redactar peor que un modelo grande en la nube: revisa siempre mensajes y CV antes de enviar.
 - Los PDF escaneados (solo imagen) no se pueden leer sin OCR, y los `.doc` antiguos no se admiten: guárdalos como DOCX o PDF, o cuenta tu trayectoria en el cuadro B.
 - Al subir un CV, el correo y el teléfono solo se rellenan si aparecen de verdad en el archivo.
 - El CV solo usa lo que escribas en tu perfil; lo que falte se marca, no se inventa.

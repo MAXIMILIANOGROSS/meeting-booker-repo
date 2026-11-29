@@ -159,3 +159,24 @@ R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.
  "ru": dict(k="ИИ-ЛИДЫ · РЕЗЮМЕ ПОД ВАКАНСИЮ · ВСТРЕЧИ", s="найди, кто нанимает, и назначь встречу", c=["ЛОКАЛЬНЫЙ ИИ", "ГОТОВО ДЛЯ ATS", "РЕШАЕШЬ ТЫ"], tag="Находи компании, которые нанимают, готовь сообщение, создавай резюме под каждую вакансию и назначай встречу. Ты одобряешь и отправляешь. Работает на твоём компьютере.",
             b=["Свежие лиды по вакансиям с фильтрами по ключевым словам, региону и уровню", "Оценка соответствия ИИ и готовое сообщение для каждой компании", "Резюме под вакансию с проверкой ATS и PDF", "Классификация ответов и календарь встреч", "Локально и приватно: бесплатный ИИ на Ollama, данные остаются у тебя"]),
  })
+
+R["island-crew-web"] = dict(title=["ISLAND CREW"], files={"es": "README.md", "en": "README.en.md"}, ui="docs/assets/ui",
+ imgs=["public/images/hero.jpg", "public/images/hero-2.jpg", "public/images/hero-4.jpg", "public/images/hero-6.jpg", "public/images/goat.jpg", "public/images/island-crew-show.webp"],
+ banner_re=r'<img src="docs/assets/ui/hero-xx\.svg"[^>]*>',
+ links=[("🌐 Web", "https://island-crew-web.vercel.app")],
+ t={
+ "en": dict(k="JOBS · ISLAND LIFE · AI OFFICE · MUSIC", s="your island. your workflow. your crew.", c=["SWIPE HIRING", "AI OFFICE", "3D WORLD"], tag="The Island Crew platform: hospitality jobs, life in the Canary Islands, an AI office, music and a 3D world of Fuerteventura.",
+            b=["Swipe matching for hospitality workers and businesses", "AI office with a 400-agent catalogue and human approval", "Cabra Beats, podcast and YouTube studio", "3D world of Fuerteventura with live players", "Academy, housing, cars, insurance and eSIM"]),
+ "es": dict(k="EMPLEO · VIDA EN LAS ISLAS · OFICINA IA · MÚSICA", s="tu isla. tu flujo. tu crew.", c=["EMPLEO SWIPE", "OFICINA IA", "MUNDO 3D"], tag="La plataforma de Island Crew: empleo en hostelería, vida en Canarias, oficina de IA, música y un mundo 3D de Fuerteventura.",
+            b=["Match con swipe entre trabajadores y negocios de hostelería", "Oficina IA con catálogo de 400 agentes y aprobación humana", "Cabra Beats, podcast y estudio de YouTube", "Mundo 3D de Fuerteventura con jugadores en vivo", "Academia, alojamiento, coches, seguros y eSIM"]),
+ "de": dict(k="JOBS · INSELLEBEN · KI-BÜRO · MUSIK", s="deine Insel. dein Workflow. deine Crew.", c=["SWIPE-JOBS", "KI-BÜRO", "3D-WELT"], tag="Die Island-Crew-Plattform: Gastro-Jobs, Leben auf den Kanaren, ein KI-Büro, Musik und eine 3D-Welt von Fuerteventura.",
+            b=["Swipe-Matching für Gastro-Mitarbeiter und Betriebe", "KI-Büro mit 400-Agenten-Katalog und menschlicher Freigabe", "Cabra Beats, Podcast- und YouTube-Studio", "3D-Welt von Fuerteventura mit Live-Spielern", "Akademie, Wohnen, Autos, Versicherung und eSIM"]),
+ "pt": dict(k="EMPREGO · VIDA NAS ILHAS · ESCRITÓRIO IA · MÚSICA", s="a tua ilha. o teu fluxo. a tua crew.", c=["EMPREGO SWIPE", "ESCRITÓRIO IA", "MUNDO 3D"], tag="A plataforma Island Crew: emprego na hotelaria, vida nas Canárias, escritório de IA, música e um mundo 3D de Fuerteventura.",
+            b=["Match por swipe entre trabalhadores e negócios de hotelaria", "Escritório IA com catálogo de 400 agentes e aprovação humana", "Cabra Beats, podcast e estúdio de YouTube", "Mundo 3D de Fuerteventura com jogadores ao vivo", "Academia, alojamento, carros, seguros e eSIM"]),
+ "zh": dict(k="招聘 · 海岛生活 · AI 办公室 · 音乐", s="你的岛屿，你的流程，你的团队", c=["滑动招聘", "AI 办公室", "3D 世界"], tag="Island Crew 平台：餐饮招聘、加那利群岛生活、AI 办公室、音乐以及富埃特文图拉岛的 3D 世界。",
+            b=["餐饮从业者与商家的滑动匹配", "拥有 400 个智能体目录并需人工审批的 AI 办公室", "Cabra Beats、播客与 YouTube 工作室", "实时多人在线的富埃特文图拉 3D 世界", "学院、住宿、租车、保险与 eSIM"]),
+ "pl": dict(k="PRACA · ŻYCIE NA WYSPACH · BIURO AI · MUZYKA", s="twoja wyspa. twój proces. twoja załoga.", c=["PRACA SWIPE", "BIURO AI", "ŚWIAT 3D"], tag="Platforma Island Crew: praca w gastronomii, życie na Wyspach Kanaryjskich, biuro AI, muzyka i świat 3D Fuerteventury.",
+            b=["Dopasowanie swipe pracowników i firm gastronomicznych", "Biuro AI z katalogiem 400 agentów i zatwierdzaniem przez człowieka", "Cabra Beats, studio podcastów i YouTube", "Świat 3D Fuerteventury z graczami na żywo", "Akademia, mieszkania, auta, ubezpieczenia i eSIM"]),
+ "ru": dict(k="РАБОТА · ЖИЗНЬ НА ОСТРОВАХ · ИИ-ОФИС · МУЗЫКА", s="твой остров. твой процесс. твоя команда.", c=["SWIPE-НАЙМ", "ИИ-ОФИС", "3D-МИР"], tag="Платформа Island Crew: работа в гостеприимстве, жизнь на Канарах, ИИ-офис, музыка и 3D-мир Фуэртевентуры.",
+            b=["Swipe-подбор сотрудников и заведений сферы гостеприимства", "ИИ-офис с каталогом из 400 агентов и одобрением человеком", "Cabra Beats, подкаст- и YouTube-студия", "3D-мир Фуэртевентуры с игроками онлайн", "Академия, жильё, авто, страховка и eSIM"]),
+ })
