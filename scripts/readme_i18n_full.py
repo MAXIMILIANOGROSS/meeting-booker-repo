@@ -1,5 +1,5 @@
 # README completos de Booker Brody en inglés, alemán, portugués, chino, polaco y ruso (el español es README.md).
-# Uso (desde la raíz): python3 scripts/readme_i18n_full.py && python3 scripts/i18n_readme.py meeting-booker-repo
+# Datos de traducción usados por scripts/readme_spec.py (python3 scripts/full_readme.py).
 import os
 B = "public/assets/booker-brody/"
 MASCOT = f'<p align="center">\n  <img src="{B}brand/booker-original-1024.webp" width="220" alt="Booker">\n</p>\n\n<h1 align="center">Booker Brody</h1>\n'
