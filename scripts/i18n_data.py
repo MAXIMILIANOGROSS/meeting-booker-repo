@@ -119,7 +119,7 @@ R["island-crew-downloads"] = dict(title=["ISLAND CREW", "SUITE"], files={"es": "
             b=["Центр управления для запуска и контроля всех программ", "Carta Viva: цифровое меню с видео к каждому блюду и QR-кодом", "Cabra Social: посты, контент-календарь и реклама", "Cabra Beats: ИИ-песни, джинглы, обложки и видео с текстом", "Бесплатно, без регистрации и телеметрии"]),
  })
 
-R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.es.md"}, ui="docs/assets/ui",
+R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.es.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui",
  imgs=["docs/assets/goat-desk.png"], banner_re=r'(?=<img src="docs/assets/ui/hero-(en|es)\.svg")', insert=True,
  links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/MyBrain")],
  t={
@@ -139,7 +139,7 @@ R["mybrain"] = dict(title=["MYBRAIN"], files={"en": "README.md", "es": "README.e
             b=["Одобрение привязано к точному SHA-256 увиденного действия", "Никогда сам не отправляет сообщения и не тратит деньги", "Честная статистика: нет данных — нет выводов", "Фиксированная политика автономии, а не ИИ", "Бесплатно на Supabase и GitHub Actions"]),
  })
 
-R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.md"}, ui="docs/assets/ui",
+R["meeting-booker-repo"] = dict(title=["BOOKER", "BRODY"], files={"es": "README.md", "en": "README.en.md", "de": "README.de.md", "pt": "README.pt.md", "zh": "README.zh.md", "pl": "README.pl.md", "ru": "README.ru.md"}, ui="docs/assets/ui",
  imgs=["public/assets/booker-brody/backgrounds/paisaje-alienigena-1672.webp", "public/assets/booker-brody/backgrounds/marte-1600.webp"], mascot="public/assets/booker-brody/mascot/booker-principal-512.webp",
  banner_re=r'<p align="center">\n  <img src="public/assets/booker-brody/backgrounds/paisaje-alienigena-1672\.webp"[^>]*>\n</p>',
  links=[("💻 Code", "https://github.com/MAXIMILIANOGROSS/meeting-booker-repo")],
