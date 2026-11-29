@@ -24,8 +24,7 @@ function loadEnv(file = path.join(__dirname, '.env')) {
 }
 
 // ───────────────────────── estado y validación ─────────────────────────
-const PROFILE = { name: '', title: 'Desarrollador frontend', email: '', phone: '', location: '', links: 'islandcrew.es · lebenslaufy.com · enodeus.ch', summary: 'Desarrollador frontend con 2 años de experiencia construyendo interfaces. Publico productos propios de principio a fin.', skills: '', experience: '', education: '', languages: '',
-  projects: 'Island Crew (islandcrew.es): plataforma de empleo y personal de hostelería en Canarias. Buscar ofertas, crear el currículum gratis y contactar directamente con quien contrata; incluye vivienda y un market local.\nENODEUS Reports: app iOS de informes de inspección industrial, con análisis de ensayos no destructivos asistido por IA, 15 módulos, 6 idiomas y verificación de informes por QR.\nLebenslaufy (lebenslaufy.com): creador de currículums en formato suizo con PDF exportable y número de documento verificable. Todo se procesa en el dispositivo, sin cuenta.' };
+const PROFILE = {"name":"","title":"","email":"","phone":"","location":"","links":"","summary":"","skills":"","experience":"","education":"","languages":"","projects":""};
 const PROFILE_KEYS = Object.keys(PROFILE);
 const STATUSES = ['new', 'drafted', 'sent', 'replied', 'booked', 'lost', 'discarded', 'custom'];
 const MAX_LEADS = 2000;

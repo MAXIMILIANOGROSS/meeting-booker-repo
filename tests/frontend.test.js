@@ -104,7 +104,7 @@ test('CV para cualquier oferta: pegar el texto, crear el CV y ver la compatibili
   tab('cv'); await until(() => $('[data-om="paste"]'), 'selector de origen'); assert.ok($$('.steps li').length === 4, 'ruta de 4 pasos');
   click($('[data-om="paste"]')); await until(() => $('#otext'), 'formulario de oferta pegada');
   click($('#ouse')); assert.match($('.warn[role="status"]').textContent, /texto completo/);
-  type($('[data-p="email"]'), 'eva@prueba.com'); type($('#otitle'), 'Backend Dev'); type($('#ocomp'), 'Omega'); type($('#otext'), 'Buscamos desarrollador backend con Go y Docker. '.repeat(4));
+  type($('[data-p="name"]'), 'Eva Prueba'); type($('[data-p="skills"]'), 'React, Node'); type($('[data-p="email"]'), 'eva@prueba.com'); type($('#otitle'), 'Backend Dev'); type($('#ocomp'), 'Omega'); type($('#otext'), 'Buscamos desarrollador backend con Go y Docker. '.repeat(4));
   click($('#ouse')); await until(() => $('#cvsel') && /Omega/.test($('#cvsel').selectedOptions[0]?.textContent || ''), 'oferta seleccionada');
   await until(() => !$('#cvgen').disabled, 'botón habilitado'); click($('#cvgen'));
   await until(() => /Compatibilidad de palabras clave/.test($('#view').textContent), 'compatibilidad ATS', 6000);

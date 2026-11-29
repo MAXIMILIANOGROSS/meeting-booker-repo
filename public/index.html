@@ -193,7 +193,7 @@ let _bs=0,_bl='';setInterval(()=>{const el=document.querySelector('#view .warn[r
   if(busy!==_bl){_bl=busy;_bs=Date.now()}const s=Math.floor((Date.now()-_bs)/1000);
   el.textContent=busy+' · '+s+' s'+(s>=60?' · el modelo local tarda al cargar, no cierres esta página':'')},1000);
 const PK=['name','title','email','phone','location','links','summary','skills','experience','education','languages','projects'];
-let cvNotes='',cvQs=[];
+let cvNotes='',cvQs=[],cvLang='';
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(new Error('No se pudo leer el archivo'));r.readAsDataURL(f)});
 async function parseInto(body){const r=await fetch('/api/cv/parse',{method:'POST',headers:J,body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error del servidor');
   const P=S.profile;for(const k of PK)if(j.profile&&j.profile[k])P[k]=j.profile[k];cvQs=arr(j.preguntas);save();busy='Perfil rellenado. Revisa y corrige los campos de abajo antes de crear el CV.'}
@@ -272,7 +272,7 @@ function render(){
     h+=startCard()+`<div class="card"><b>Importar desde LinkedIn</b><div class="mut">En LinkedIn: Ajustes → Privacidad de los datos → Obtener una copia de tus datos → elige Posiciones, Educación, Habilidades, Idiomas y Perfil. Puede tardar de minutos a 24 horas. Descomprime el ZIP y selecciona aquí los CSV.</div><input type="file" id="lifiles" accept=".csv" multiple><div class="row"><button id="liimp">Importar mis datos</button></div></div>
     <div class="card"><b>Tu perfil</b><div class="mut">Solo se usa lo que escribas aquí. No se inventa nada: lo que falte, el CV lo marca.</div>`+F.map(([k,n])=>`<label>${n}</label><input data-p="${k}" value="${esc(P[k])}">`).join('')+T.map(([k,n])=>`<label>${n}</label><textarea data-p="${k}">${esc(P[k])}</textarea>`).join('')+`</div>`;
     h+=offerPicker();
-    h+=`<div class="card"><label>Oferta para la que crear el CV</label><select id="cvsel"><option value="">Elige una oferta…</option>${S.leads.map(x=>`<option value="${x.id}" ${String(x.id)===String(cvLead)?'selected':''}>${esc(x.company)} · ${esc((x.role||'').replace('Contrata: ',''))}</option>`).join('')}</select>${l?link(l):''}<div class="row"><button class="pri" id="cvgen" ${working()||!l||!P.name?'disabled':''}>Crear CV a medida</button>${!P.name?'<span class="mut">Escribe tu nombre primero.</span>':''}</div></div>`;
+    h+=`<div class="card"><label>Oferta para la que crear el CV</label><select id="cvsel"><option value="">Elige una oferta…</option>${S.leads.map(x=>`<option value="${x.id}" ${String(x.id)===String(cvLead)?'selected':''}>${esc(x.company)} · ${esc((x.role||'').replace('Contrata: ',''))}</option>`).join('')}</select>${l?link(l):''}<label for="cvlang">Idioma del CV</label><select id="cvlang"><option value="" ${cvLang===''?'selected':''}>Automático (el de la oferta)</option><option value="es" ${cvLang==='es'?'selected':''}>Español</option><option value="en" ${cvLang==='en'?'selected':''}>English</option><option value="de" ${cvLang==='de'?'selected':''}>Deutsch</option></select><div class="row"><button class="pri" id="cvgen" ${working()||!l||!P.name?'disabled':''}>Crear CV a medida</button>${!P.name?'<span class="mut">Escribe tu nombre primero.</span>':''}</div></div>`;
     if(c){
       h+=`${atsBox(c)}<div class="card"><b>Encaje con la oferta</b><div class="mut">Cubre: ${esc(arr(c.cubre).join(', ')||'sin datos')}</div><div class="mut">Falta o no consta en tu perfil: ${esc(arr(c.faltan).join(', ')||'nada')}</div></div>
       <div class="card"><b>${esc(P.name)}</b> <span class="mut">${esc(c.titular||'')}</span><label>Resumen</label><textarea data-cvf="resumen">${esc(c.resumen)}</textarea><p><b>Habilidades</b> ${esc(arr(c.habilidades).join(' · '))}</p>
@@ -326,7 +326,7 @@ function bind(){
   if(g('#ouse'))g('#ouse').onclick=()=>{const D=draftOffer;if((D.text||'').trim().length<80){busy='Pega el texto completo de la oferta (al menos unas líneas).';render();return}
     const id=Date.now()+Math.random();S.leads.unshift({id,status:'custom',name:D.company||'Oferta propia',role:'Contrata: '+(D.title||'Puesto'),company:D.company||'Oferta propia',note:D.url||'',desc:D.text.slice(0,6000)});cvLead=String(id);offerMode='list';draftOffer={title:'',company:'',text:'',url:''};save();busy='Oferta añadida. Ahora pulsa «Crear CV a medida».';render()};
   on('[data-cv]',b=>b.onclick=()=>{cvLead=b.dataset.cv;tab='cv';render()});
-  on('[data-p]',t=>t.oninput=()=>{S.profile[t.dataset.p]=t.value;save()});
+  on('[data-p]',t=>t.oninput=()=>{S.profile[t.dataset.p]=t.value;const bg=g('#cvgen');if(bg)bg.disabled=!!working()||!S.leads.find(x=>String(x.id)===String(cvLead))||!S.profile.name;save()});
   on('[data-cvf]',t=>t.oninput=()=>{f(cvLead).cv[t.dataset.cvf]=t.value;save()});
   if(g('#cvfile')){
     if(cvFileObj&&!g('#cvfile').files.length){try{const dt=new DataTransfer();dt.items.add(cvFileObj);g('#cvfile').files=dt.files}catch(e){}}
@@ -342,8 +342,9 @@ function bind(){
   }
   if(g('#cvsel')){
     g('#cvsel').onchange=e=>{cvLead=e.target.value;render()};
+    if(g('#cvlang'))g('#cvlang').onchange=e=>{cvLang=e.target.value};
     g('#cvgen').onclick=async()=>{const l=f(cvLead);busy='Creando el CV a medida… puede tardar un minuto';render();
-      try{const r=await fetch('/api/cv/generate',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,lead:{role:l.role,company:l.company,note:l.note,desc:l.desc}})});const j=await r.json();if(!r.ok)throw new Error(j.error);l.cv=j.cv;save();busy=''}catch(e){busy='Error: '+e.message}render()};
+      try{const r=await fetch('/api/cv/generate',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,lead:{role:l.role,company:l.company,note:l.note,desc:l.desc},idioma:cvLang})});const j=await r.json();if(!r.ok)throw new Error(j.error);l.cv=j.cv;save();busy=''}catch(e){busy='Error: '+e.message}render()};
     if(g('#cvpdf')){
       g('#cvpdf').onclick=async()=>{const l=f(cvLead);try{const r=await fetch('/api/cv/pdf',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,cv:l.cv})});if(!r.ok)throw new Error((await r.json()).error);const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=`CV-${S.profile.name||'candidato'}-${l.company}.pdf`.replace(/\s+/g,'-');a.click()}catch(e){busy='Error: '+e.message;render()}};
       g('#cvsend').onclick=async()=>{const l=f(cvLead),to=g('#cvto').value.trim();l.to=to;save();
