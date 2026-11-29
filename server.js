@@ -183,6 +183,24 @@ function createApp(opts = {}) {
 
   // ── IA
   const timeoutSignal = ms => AbortSignal.timeout(ms);
+  const fsx = require('fs'), pax = require('path');
+  const SETF = () => pax.join(pax.dirname(cfg.dataFile), 'ajustes.json');
+  function applySaved() {
+    try {
+      const f = SETF(); if (!fsx.existsSync(f)) return;
+      const j = JSON.parse(fsx.readFileSync(f, 'utf8'));
+      if (j.provider === 'ollama' || j.provider === 'anthropic') cfg.provider = j.provider;
+      if (j.key) cfg.key = j.key;
+      if (j.model) cfg.model = j.model;
+      if (j.ollamaModel) cfg.ollamaModel = j.ollamaModel;
+      if (isObj(j.smtp)) for (const k of ['host', 'port', 'user', 'pass']) if (j.smtp[k]) cfg.smtp[k] = k === 'port' ? Number(j.smtp[k]) : j.smtp[k];
+    } catch (e) {}
+  }
+  function settingsView() {
+    const k = String(cfg.key || '');
+    return { provider: cfg.provider, model: cfg.model, ollamaModel: cfg.ollamaModel, hasKey: !!k, keyHint: k ? '....' + k.slice(-4) : '', smtp: { host: cfg.smtp.host, port: cfg.smtp.port, user: cfg.smtp.user || '', hasPass: !!cfg.smtp.pass } };
+  }
+  applySaved();
   async function askAI(prompt, { maxTokens = 1000, timeoutMs = 120000 } = {}) {
     try {
       if (cfg.provider === 'ollama') {
@@ -332,6 +350,36 @@ function createApp(opts = {}) {
 
   // ── rutas de la API
   const routes = {
+    'GET /api/settings': () => { applySaved(); return settingsView(); },
+    'POST /api/settings': async req => {
+      rateLimit('leads', 30); const b = await jsonBody(req);
+      if (!isObj(b)) throw new HttpError(400, 'Formato no valido.');
+      applySaved();
+      let cur = {}; try { cur = JSON.parse(fsx.readFileSync(SETF(), 'utf8')); } catch (e) {}
+      if (!isObj(cur)) cur = {};
+      if (b.provider !== undefined) { if (b.provider !== 'ollama' && b.provider !== 'anthropic') throw new HttpError(400, 'Proveedor no valido: usa ollama o anthropic.'); cur.provider = b.provider; }
+      for (const k of ['key', 'model', 'ollamaModel']) if (typeof b[k] === 'string' && b[k].trim()) cur[k] = b[k].trim().slice(0, 300);
+      if (isObj(b.smtp)) { cur.smtp = isObj(cur.smtp) ? cur.smtp : {}; for (const k of ['host', 'port', 'user', 'pass']) if (typeof b.smtp[k] === 'string' || typeof b.smtp[k] === 'number') { const v = String(b.smtp[k]).trim().slice(0, 300); if (v) cur.smtp[k] = v; } }
+      const f = SETF(), tmp = f + '.tmp';
+      fsx.writeFileSync(tmp, JSON.stringify(cur), { mode: 0o600 }); fsx.renameSync(tmp, f);
+      applySaved();
+      return settingsView();
+    },
+    'GET /api/engines': async () => {
+      applySaved(); rateLimit('leads', 30);
+      const out = { server: true, provider: cfg.provider, ollama: false, model: false, modelName: cfg.ollamaModel, disk: process.platform === 'darwin' ? fsx.existsSync('/Volumes/T5 EVO/ollama-models') : null, anthropicKey: !!cfg.key };
+      try { const r = await fetch(cfg.ollamaUrl + '/api/tags', { signal: timeoutSignal(3000) }); if (r.ok) { out.ollama = true; const j = await r.json().catch(() => ({})); out.model = arr(j.models).some(m => m && (m.name === cfg.ollamaModel || m.model === cfg.ollamaModel)); } } catch (e) {}
+      return out;
+    },
+    'POST /api/engines/start': async () => {
+      rateLimit('run', 10);
+      const cp = require('child_process'), env2 = Object.assign({}, process.env);
+      if (fsx.existsSync('/Volumes/T5 EVO/ollama-models')) env2.OLLAMA_MODELS = '/Volumes/T5 EVO/ollama-models';
+      const bin = fsx.existsSync('/opt/homebrew/bin/ollama') ? '/opt/homebrew/bin/ollama' : 'ollama';
+      const ch = cp.spawn(bin, ['serve'], { env: env2, detached: true, stdio: 'ignore' });
+      ch.on('error', () => {}); ch.unref();
+      return { ok: true, msg: 'Encendiendo Ollama... espera unos segundos y pulsa Actualizar.' };
+    },
     'GET /api/state': () => ({ state, rev }),
     'PUT /api/state': async req => {
       const b = await jsonBody(req);

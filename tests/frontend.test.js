@@ -26,14 +26,14 @@ before(async () => {
     win.addEventListener('error', e => errors.push(e.message)); win.addEventListener('unhandledrejection', e => errors.push('promesa: ' + e.reason));
   } });
   w = dom.window;
-  await until(() => $$('#nav button').length === 5, 'la navegación');
+  await until(() => $$('#nav button').length === 6, 'la navegación');
 });
 after(async () => { w?.close(); await stopAll(); f?.close(); });
 const skip = { skip: !JSDOM && 'jsdom no instalado (npm install)' };
 
 test('la página carga sin errores y pinta estadísticas y pestañas', skip, async () => {
   assert.equal($$('.st').length, 4); assert.equal($('#net').hidden, true);
-  assert.deepEqual($$('#nav button').map(b => b.getAttribute('role')), Array(5).fill('tab'));
+  assert.deepEqual($$('#nav button').map(b => b.getAttribute('role')), Array(6).fill('tab'));
   assert.deepEqual(errors, []);
 });
 

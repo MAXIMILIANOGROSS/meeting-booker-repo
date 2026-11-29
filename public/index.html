@@ -136,7 +136,7 @@ async function pull(force){let j;try{j=await(await fetch('/api/state')).json();n
 setInterval(()=>pull(false),15000);
 sample=true;sampleOk=true;
 const ST={new:'nuevo',drafted:'borrador',sent:'enviado',replied:'respondió',booked:'agendado',lost:'cerrado',discarded:'descartado'};
-const TABS=[['leads','1 · Leads'],['approve','2 · Aprobar'],['replies','3 · Respuestas'],['meets','4 · Reuniones'],['cv','5 · Mi CV']];
+const TABS=[['leads','1 · Leads'],['approve','2 · Aprobar'],['replies','3 · Respuestas'],['meets','4 · Reuniones'],['cv','5 · Mi CV'],['ajustes','6 · Ajustes']];
 const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
 function jparse(t){t=String(t).replace(/```json|```/g,'').trim();try{return JSON.parse(t)}catch(e){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw new Error('La IA no devolvió un JSON válido. Inténtalo de nuevo.')}}
 async function ask(prompt){const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error del servidor');return jparse(j.text)}
@@ -282,6 +282,7 @@ function render(){
       <div class="row"><button class="pri" id="cvsend" ${working()?'disabled':''}>Enviar CV con el PDF adjunto</button>${l.cvSent?`<span class="mut">Enviado el ${esc(new Date(l.cvSent).toLocaleString('es-ES'))}</span>`:''}</div><div class="mut">Necesita el correo SMTP configurado en .env (ver README). Solo se envía al confirmar.</div></div>`;
     }
   }
+  if(tab==='ajustes'){h+=ajHtml()}
   if(tab==='meets'){
     if(flash)h+=`<div class="card flash"><img src="${M}booker-celebrando-360.webp" alt=""><b>¡Reunión agendada!</b></div>`;
     const days=['L','M','X','J','V'],c=[0,0,0,0,0];
@@ -361,6 +362,40 @@ function bind(){
   on('[data-book]',b=>b.onclick=()=>{const l=f(b.dataset.book),w=document.querySelector(`[data-when="${b.dataset.book}"]`).value;if(!w){busy='Elige día y hora para la reunión.';render();return}if(S.meetings.some(m=>m.when===w)&&!confirm('Ya tienes una reunión a esa hora. ¿Agendar igualmente?'))return;S.meetings.push({when:w,name:l.name,company:l.company,leadId:String(l.id)});l.status='booked';save();tab='meets';flash=true;setTimeout(()=>{flash=false;if(tab==='meets')render()},4000);render()});
 }
 pull(true).finally(render);
+/* bb-ajustes-ui */
+let engSt=null,setSt=null,ajMsg='',ajLoading=false;
+async function loadEng(){try{engSt=await(await fetch('/api/engines')).json()}catch(e){engSt={error:true}}render()}
+async function loadSet(){try{setSt=await(await fetch('/api/settings')).json()}catch(e){setSt={error:true}}render()}
+function ajHtml(){
+  if(!ajLoading){ajLoading=true;loadEng();loadSet()}
+  const e=engSt||{},s=setSt||{},sm=s.smtp||{};
+  const dot=v=>v===null||v===undefined?'⚪':v?'🟢':'🔴';
+  const row=(n,v,t)=>`<div class="mut">${dot(v)} <b>${n}</b> ${t||''}</div>`;
+  return `<div class="card"><b>Motores</b><div class="mut">Para que la app funcione necesita una IA encendida.</div>
+  ${row('Servidor de la app',engSt?!e.error:null)}
+  ${row('Ollama (IA local)',engSt?!!e.ollama:null,e.ollama?'':'apagado')}
+  ${row('Modelo '+esc(e.modelName||''),engSt?!!e.model:null,e.ollama&&!e.model?'no está descargado':'')}
+  ${e.disk===null||e.disk===undefined?'':row('Disco T5 EVO',!!e.disk,e.disk?'':'no conectado')}
+  ${row('Clave de Claude',engSt?!!e.anthropicKey:null,e.anthropicKey?'':'sin clave')}
+  ${ajMsg?`<div class="warn" role="status">${esc(ajMsg)}</div>`:''}
+  <div class="row"><button type="button" data-aj="refresh">Actualizar</button><button type="button" class="pri" data-aj="start">Encender IA</button></div></div>
+  <div class="card"><b>Ajustes de IA y correo</b><div class="mut">Se guardan solo en este equipo. La clave nunca se muestra entera.</div>
+  <label for="ajprov">Proveedor de IA</label><select id="ajprov"><option value="ollama" ${s.provider==='ollama'?'selected':''}>Ollama (local)</option><option value="anthropic" ${s.provider==='anthropic'?'selected':''}>Claude (con tu clave)</option></select>
+  <label for="ajkey">Clave de Claude ${s.hasKey?'(guardada '+esc(s.keyHint)+'; escribe otra para cambiarla)':''}</label><input id="ajkey" type="password" autocomplete="off" placeholder="sk-ant-...">
+  <label for="ajmodel">Modelo de Claude</label><input id="ajmodel" value="${esc(s.model||'')}">
+  <label for="ajsh">Correo: servidor SMTP</label><input id="ajsh" value="${esc(sm.host||'')}">
+  <label for="ajsp">Correo: puerto</label><input id="ajsp" value="${esc(sm.port||'')}">
+  <label for="ajsu">Correo: usuario</label><input id="ajsu" value="${esc(sm.user||'')}">
+  <label for="ajsw">Correo: contraseña de aplicación ${sm.hasPass?'(guardada)':''}</label><input id="ajsw" type="password" autocomplete="off">
+  <div class="row"><button type="button" class="pri" data-aj="save">Guardar ajustes</button></div></div>`;
+}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-aj]');if(!b)return;const a=b.dataset.aj,v=id=>{const x=document.getElementById(id);return x?x.value:''};
+  if(a==='refresh'){ajMsg='';await loadEng();await loadSet()}
+  else if(a==='start'){try{const r=await fetch('/api/engines/start',{method:'POST',headers:J}),j=await r.json();ajMsg=j.msg||j.error||''}catch(e){ajMsg='No pude contactar con el servidor.'}render();setTimeout(loadEng,5000)}
+  else if(a==='save'){try{const body={provider:v('ajprov'),key:v('ajkey'),model:v('ajmodel'),smtp:{host:v('ajsh'),port:v('ajsp'),user:v('ajsu'),pass:v('ajsw')}};const r=await fetch('/api/settings',{method:'POST',headers:J,body:JSON.stringify(body)}),j=await r.json();ajMsg=r.ok?'Guardado ✓':'Error: '+(j.error||r.status);if(r.ok)setSt=j}catch(e){ajMsg='No pude guardar: '+e.message}render();loadEng()}
+});
+
 /* bb-select-hold: no redibujar la página mientras un desplegable está abierto */
 (()=>{const r=render;let hold=false,pend=false,tm=0;const rel=()=>{clearTimeout(tm);hold=false;if(pend){pend=false;r()}};
 document.addEventListener('focusin',e=>{if(e.target.tagName==='SELECT'){hold=true;clearTimeout(tm);tm=setTimeout(rel,20000)}},true);
