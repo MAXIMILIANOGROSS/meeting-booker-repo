@@ -1,6 +1,10 @@
-<p align="center">
-  <img src="public/assets/booker-brody/backgrounds/paisaje-alienigena-1672.webp" width="100%" alt="Paisaje alienígena bajo un planeta gigante: el universo de Booker Brody">
-</p>
+<div align="center">
+
+<p><a href="README.en.md"><img src="https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7%20English-161B22?style=for-the-badge&labelColor=07132D" alt="English"></a> <a href="README.md"><img src="https://img.shields.io/badge/%F0%9F%87%AA%F0%9F%87%B8%20Espa%C3%B1ol-00D9FF?style=for-the-badge&labelColor=07132D" alt="Español"></a> <a href="README.de.md"><img src="https://img.shields.io/badge/%F0%9F%87%A9%F0%9F%87%AA%20Deutsch-161B22?style=for-the-badge&labelColor=07132D" alt="Deutsch"></a> <a href="README.pt.md"><img src="https://img.shields.io/badge/%F0%9F%87%B5%F0%9F%87%B9%20Portugu%C3%AAs-161B22?style=for-the-badge&labelColor=07132D" alt="Português"></a> <a href="README.zh.md"><img src="https://img.shields.io/badge/%F0%9F%87%A8%F0%9F%87%B3%20%E4%B8%AD%E6%96%87-161B22?style=for-the-badge&labelColor=07132D" alt="中文"></a> <a href="README.pl.md"><img src="https://img.shields.io/badge/%F0%9F%87%B5%F0%9F%87%B1%20Polski-161B22?style=for-the-badge&labelColor=07132D" alt="Polski"></a> <a href="README.ru.md"><img src="https://img.shields.io/badge/%F0%9F%87%B7%F0%9F%87%BA%20%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-161B22?style=for-the-badge&labelColor=07132D" alt="Русский"></a></p>
+
+</div>
+
+<img src="docs/assets/ui/hero-es.svg" alt="BOOKER BRODY" width="100%">
 
 <p align="center">
   <img src="public/assets/booker-brody/brand/booker-original-1024.webp" width="220" alt="Booker, la mascota de Booker Brody, con su calendario">
@@ -36,7 +40,7 @@ La interfaz te guía: «Leads» tiene un **carrusel de 9 pasos** (qué ofreces, 
 Necesitas [Node.js 22 (LTS)](https://nodejs.org) (mínimo 20.16) y una de estas dos IAs:
 
 - **Gratis y local**: [Ollama](https://ollama.com) y `ollama pull qwen2.5:7b`.
-- **Claude por API** (de pago): una clave en [console.anthropic.com](https://console.anthropic.com) y `PROVIDER=anthropic` en `.env`.
+- **IA en la nube** (de pago): una clave de API y `PROVIDER=anthropic` en `.env`.
 
 ```bash
 git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git
@@ -54,7 +58,7 @@ Abre http://localhost:3000 (cambia el puerto con `PORT=3001 npm start`). Para de
 |---|---|
 | `PROVIDER` | `ollama` (por defecto) o `anthropic` |
 | `OLLAMA_MODEL` | Modelo local, por defecto `qwen2.5:7b` |
-| `ANTHROPIC_API_KEY`, `MODEL` | Solo si usas Claude por API |
+| `ANTHROPIC_API_KEY`, `MODEL` | Solo si usas la IA en la nube |
 | `PORT` | Puerto del servidor (por defecto `3000`) |
 | `OLLAMA_URL`, `DATA_FILE`, `FREEHIRE_API_URL` | Avanzado: otra dirección de Ollama, otra ruta de `data.json` u otra fuente de ofertas |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Para enviar el CV por correo |
