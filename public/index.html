@@ -136,7 +136,7 @@ async function pull(force){let j;try{j=await(await fetch('/api/state')).json();n
 setInterval(()=>pull(false),15000);
 sample=true;sampleOk=true;
 const ST={new:'nuevo',drafted:'borrador',sent:'enviado',replied:'respondió',booked:'agendado',lost:'cerrado',discarded:'descartado'};
-const TABS=[['leads','1 · Leads'],['approve','2 · Aprobar'],['replies','3 · Respuestas'],['meets','4 · Reuniones'],['cv','5 · Mi CV']];
+const TABS=[['leads','1 · Leads'],['approve','2 · Aprobar'],['replies','3 · Respuestas'],['meets','4 · Reuniones'],['cv','5 · Mi CV'],['ajustes','6 · Ajustes']];
 const weekStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
 function jparse(t){t=String(t).replace(/```json|```/g,'').trim();try{return JSON.parse(t)}catch(e){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a)return JSON.parse(t.slice(a,b+1));throw new Error('La IA no devolvió un JSON válido. Inténtalo de nuevo.')}}
 async function ask(prompt){const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});const j=await r.json();if(!r.ok)throw new Error(j.error||'Error del servidor');return jparse(j.text)}
@@ -183,6 +183,7 @@ const nextHint=()=>{const L=S.leads;
   if(tab==='leads')return L.length?(L.some(l=>l.status==='new')?'Tienes empresas sin puntuar. Rellena «Qué ofreces» y «Cliente ideal» y pulsa «Puntuar y redactar».':'Pasa a «Aprobar» para revisar los mensajes.'):'Empieza aquí: pulsa «Buscar» para traer empresas que están contratando ahora.';
   if(tab==='approve')return L.some(l=>l.status==='drafted')?'Lee cada mensaje, edítalo si quieres y pulsa «Copiar y marcar enviado». Tú lo pegas en LinkedIn o en el correo.':'Aún no hay borradores. Ve a «Leads» y pulsa «Puntuar y redactar».';
   if(tab==='replies')return 'Cuando una empresa conteste, pega aquí su respuesta. La IA te dice si hay interés y qué contestar.';
+  if(tab==='ajustes')return 'Comprueba que la IA está encendida (punto verde). Si usas la IA en la nube, pega aquí tu clave; para enviar el CV por correo, rellena el correo SMTP.';
   return 'Aquí ves tus entrevistas y reuniones. Puedes llevarlas a tu calendario con el archivo .ics.'};
 const guideHtml=()=>(tab==='cv'?stepsCv():`<div class="guide" role="note"><b>Siguiente paso:</b> ${nextHint()}</div>`)+`<details class="help"><summary>¿Qué significan estas palabras?</summary><p><b>Lead</b>: una empresa a la que podrías escribir.</p><p><b>Encaje</b>: de 0 a 100, cuánto se parece esa empresa a lo que ofreces.</p><p><b>ATS</b>: el programa que filtra CV en muchas empresas; busca las palabras clave de la oferta.</p><p><b>CV a medida</b>: tu CV reordenado para cada oferta. Solo usa lo que tú has escrito: no inventa nada.</p></details>`;
 let flash=false,cvLead='',slide=0;const working=()=>/…|puede tardar/.test(busy);const arr=x=>Array.isArray(x)?x:[],J={'Content-Type':'application/json'};const M='/assets/booker-brody/mascot/';
@@ -193,12 +194,12 @@ let _bs=0,_bl='';setInterval(()=>{const el=document.querySelector('#view .warn[r
   if(busy!==_bl){_bl=busy;_bs=Date.now()}const s=Math.floor((Date.now()-_bs)/1000);
   el.textContent=busy+' · '+s+' s'+(s>=60?' · el modelo local tarda al cargar, no cierres esta página':'')},1000);
 const PK=['name','title','email','phone','location','links','summary','skills','experience','education','languages','projects'];
-let cvNotes='',cvQs=[];
+let cvNotes='',cvQs=[],cvLang='';
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(new Error('No se pudo leer el archivo'));r.readAsDataURL(f)});
 async function parseInto(body){const r=await fetch('/api/cv/parse',{method:'POST',headers:J,body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error del servidor');
   const P=S.profile;for(const k of PK)if(j.profile&&j.profile[k])P[k]=j.profile[k];cvQs=arr(j.preguntas);save();busy='Perfil rellenado. Revisa y corrige los campos de abajo antes de crear el CV.'}
 const startCard=()=>`<div class="card"><b>Paso 1 · Crea tu perfil base</b><div class="mut">Sube tu CV o créalo desde cero. Después puedes corregir todo a mano.</div>
-<label for="cvfile">A) Subir mi CV actual (PDF con texto, DOCX o TXT)</label><input type="file" id="cvfile" accept=".pdf,.docx,.txt,.md">${cvFileName?'<div class="mut" id="cvfname">📄 Archivo: <b>'+esc(cvFileName)+'</b>'+(cvFileSt==='ok'?' · leído ✓':cvFileSt==='err'?' · no se pudo leer':' · leyendo…')+'</div>':''}<div class="row"><button id="cvup" ${working()?'disabled':''}>Leer mi CV y rellenar el perfil</button></div>
+<label for="cvfile">A) Subir mi CV actual (PDF con texto, DOCX o TXT)</label><input type="file" id="cvfile" accept=".pdf,.docx,.txt,.md">${cvFileName?'<div class="mut" id="cvfname">📄 Archivo: <b>'+esc(cvFileName)+'</b>'+(cvFileSt==='ok'?' · leído ✓':cvFileSt==='err'?' · no se pudo leer':cvFileSt==='elegido'?' · elegido: ahora pulsa «Leer mi CV»':' · leyendo…')+'</div>':''}<div class="row"><button id="cvup" ${working()?'disabled':''}>Leer mi CV y rellenar el perfil</button></div>
 <label for="cvnotes">B) Crear desde cero: cuenta tu trayectoria con tus palabras (estudios, trabajos, proyectos, idiomas…)</label><textarea id="cvnotes" placeholder="Ej.: Estudié… trabajé 2 años en… hice una app que…">${esc(cvNotes)}</textarea><div class="row"><button id="cvscratch" ${working()?'disabled':''}>Crear mi perfil con IA</button></div>
 ${cvQs.length?`<div class="warn" role="note"><b>Para mejorar tu CV, añade:</b><br>${cvQs.map(q=>'• '+esc(q)).join('<br>')}</div>`:''}</div>`;
 const empty=(t,img='booker-principal-160')=>`<div class="card empty"><img src="${M}${img.endsWith('360')?img+'.webp':img+'.webp'}" alt="" loading="lazy"><p>${t}</p></div>`;
@@ -222,9 +223,9 @@ return `<div class="car"><div class="carhead"><span id="cnt">Paso 1 de ${n}</spa
 <div class="trk">${st.map((s,i)=>`<section class="sl"><div class="stepn">Paso ${i+1} · ${esc(s.n)}</div>${s.h}</section>`).join('')}</div>
 <div class="carnav"><button type="button" id="cprev">← Anterior</button><div class="dots">${st.map((s,i)=>`<button type="button" class="dot ${s.ok?'done':''}" data-goto="${i}" aria-label="Paso ${i+1}: ${esc(s.n)}"></button>`).join('')}</div><button type="button" class="pri" id="cnext">Siguiente →</button></div></div>`}
 function carBind(){const t=document.querySelector('.trk');if(!t)return;const n=t.children.length,q=s=>document.querySelector(s),pitch=()=>(t.children[1].offsetLeft-t.children[0].offsetLeft)||1;
-const upd=()=>{q('#cnt').textContent='Paso '+(slide+1)+' de '+n;q('#bar').style.width=((slide+1)/n*100)+'%';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===slide));q('#cprev').disabled=slide===0;q('#cnext').disabled=slide===n-1};
+const upd=()=>{if(!q('#cnt')||!q('#bar')||!q('#cprev')||!q('#cnext'))return;q('#cnt').textContent='Paso '+(slide+1)+' de '+n;q('#bar').style.width=((slide+1)/n*100)+'%';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===slide));q('#cprev').disabled=slide===0;q('#cnext').disabled=slide===n-1};
 const go=(i,smooth)=>{i=Math.max(0,Math.min(n-1,i));slide=i;const x=t.children[i].offsetLeft;if(typeof t.scrollTo==='function')t.scrollTo({left:x,behavior:smooth?'smooth':'auto'});else t.scrollLeft=x;upd()};
-go(slide,false);window.onresize=()=>go(slide,false);
+go(slide,false);window.onresize=()=>{if(document.body.contains(t))go(slide,false)};
 t.onscroll=()=>{const i=Math.round(t.scrollLeft/pitch());if(i!==slide){slide=i;upd()}};
 q('#cprev').onclick=()=>go(slide-1,true);q('#cnext').onclick=()=>go(slide+1,true);
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(+b.dataset.goto,true));
@@ -262,7 +263,7 @@ function render(){
     h+=q.length?'':empty('Aún no has enviado mensajes. Cuando alguien responda, pégalo aquí.');
     h+=q.map(l=>`<div class="card"><b>${esc(l.name)}</b> <span class="mut">${esc(l.company)}</span>${l.intent?` <span class="tag">${esc(l.intent)}</span>`:''}
     <textarea data-rep="${l.id}" placeholder="Pega aquí su respuesta">${esc(l.reply||'')}</textarea>
-    <div class="row"><button data-an="${l.id}" ${working()||!sampleOk?'disabled':''}>Analizar con Claude</button></div>
+    <div class="row"><button data-an="${l.id}" ${working()||!sampleOk?'disabled':''}>Analizar con IA</button></div>
     ${l.suggested?`<label>Respuesta sugerida</label><textarea>${esc(l.suggested)}</textarea><div class="row"><input type="datetime-local" data-when="${l.id}" style="width:auto"><button class="pri" data-book="${l.id}">Agendar reunión</button><button data-lost="${l.id}">Cerrar</button></div>`:''}</div>`).join('');
   }
   if(tab==='cv'){
@@ -270,9 +271,9 @@ function render(){
     const T=[['summary','Sobre ti (2-3 frases, con tus palabras)'],['skills','Habilidades, separadas por comas'],['experience','Experiencia: puesto, empresa, fechas y qué lograste'],['projects','Proyectos: nombre, qué hace y con qué'],['education','Formación'],['languages','Idiomas y nivel']];
     const l=S.leads.find(x=>String(x.id)===String(cvLead)),c=l&&l.cv;
     h+=startCard()+`<div class="card"><b>Importar desde LinkedIn</b><div class="mut">En LinkedIn: Ajustes → Privacidad de los datos → Obtener una copia de tus datos → elige Posiciones, Educación, Habilidades, Idiomas y Perfil. Puede tardar de minutos a 24 horas. Descomprime el ZIP y selecciona aquí los CSV.</div><input type="file" id="lifiles" accept=".csv" multiple><div class="row"><button id="liimp">Importar mis datos</button></div></div>
-    <div class="card"><b>Tu perfil</b><div class="mut">Solo se usa lo que escribas aquí. No se inventa nada: lo que falte, el CV lo marca.</div>`+F.map(([k,n])=>`<label>${n}</label><input data-p="${k}" value="${esc(P[k])}">`).join('')+T.map(([k,n])=>`<label>${n}</label><textarea data-p="${k}">${esc(P[k])}</textarea>`).join('')+`</div>`;
+    <div class="card"><b>Tu perfil</b><div class="mut">Solo se usa lo que escribas aquí. No se inventa nada: lo que falte, el CV lo marca.</div>${P.photo&&String(P.photo).startsWith('data:image/jpeg;base64,')?'<img src="'+P.photo+'" alt="Tu foto" style="width:72px;height:72px;object-fit:cover;border-radius:50%;display:block;margin:8px 0">':''}<label for="pfoto">Foto (opcional, sale en el PDF)</label><input type="file" id="pfoto" accept="image/png,image/jpeg">${P.photo?'<div class="row"><button type="button" id="pfotoquitar">Quitar foto</button></div>':''}`+F.map(([k,n])=>`<label>${n}</label><input data-p="${k}" value="${esc(P[k])}">`).join('')+T.map(([k,n])=>`<label>${n}</label><textarea data-p="${k}">${esc(P[k])}</textarea>`).join('')+`</div>`;
     h+=offerPicker();
-    h+=`<div class="card"><label>Oferta para la que crear el CV</label><select id="cvsel"><option value="">Elige una oferta…</option>${S.leads.map(x=>`<option value="${x.id}" ${String(x.id)===String(cvLead)?'selected':''}>${esc(x.company)} · ${esc((x.role||'').replace('Contrata: ',''))}</option>`).join('')}</select>${l?link(l):''}<div class="row"><button class="pri" id="cvgen" ${working()||!l||!P.name?'disabled':''}>Crear CV a medida</button>${!P.name?'<span class="mut">Escribe tu nombre primero.</span>':''}</div></div>`;
+    h+=`<div class="card"><label>Oferta para la que crear el CV</label><select id="cvsel"><option value="">Elige una oferta…</option>${S.leads.map(x=>`<option value="${x.id}" ${String(x.id)===String(cvLead)?'selected':''}>${esc(x.company)} · ${esc((x.role||'').replace('Contrata: ',''))}</option>`).join('')}</select>${l?link(l):''}<label for="cvlang">Idioma del CV</label><select id="cvlang"><option value="" ${cvLang===''?'selected':''}>Automático (el de la oferta)</option><option value="es" ${cvLang==='es'?'selected':''}>Español</option><option value="en" ${cvLang==='en'?'selected':''}>English</option><option value="de" ${cvLang==='de'?'selected':''}>Deutsch</option></select><div class="row"><button class="pri" id="cvgen" ${working()||!l||!P.name?'disabled':''}>Crear CV a medida</button>${!P.name?'<span class="mut">Escribe tu nombre primero.</span>':''}</div></div>`;
     if(c){
       h+=`${atsBox(c)}<div class="card"><b>Encaje con la oferta</b><div class="mut">Cubre: ${esc(arr(c.cubre).join(', ')||'sin datos')}</div><div class="mut">Falta o no consta en tu perfil: ${esc(arr(c.faltan).join(', ')||'nada')}</div></div>
       <div class="card"><b>${esc(P.name)}</b> <span class="mut">${esc(c.titular||'')}</span><label>Resumen</label><textarea data-cvf="resumen">${esc(c.resumen)}</textarea><p><b>Habilidades</b> ${esc(arr(c.habilidades).join(' · '))}</p>
@@ -282,6 +283,7 @@ function render(){
       <div class="row"><button class="pri" id="cvsend" ${working()?'disabled':''}>Enviar CV con el PDF adjunto</button>${l.cvSent?`<span class="mut">Enviado el ${esc(new Date(l.cvSent).toLocaleString('es-ES'))}</span>`:''}</div><div class="mut">Necesita el correo SMTP configurado en .env (ver README). Solo se envía al confirmar.</div></div>`;
     }
   }
+  if(tab==='ajustes'){h+=ajHtml()}
   if(tab==='meets'){
     if(flash)h+=`<div class="card flash"><img src="${M}booker-celebrando-360.webp" alt=""><b>¡Reunión agendada!</b></div>`;
     const days=['L','M','X','J','V'],c=[0,0,0,0,0];
@@ -326,10 +328,13 @@ function bind(){
   if(g('#ouse'))g('#ouse').onclick=()=>{const D=draftOffer;if((D.text||'').trim().length<80){busy='Pega el texto completo de la oferta (al menos unas líneas).';render();return}
     const id=Date.now()+Math.random();S.leads.unshift({id,status:'custom',name:D.company||'Oferta propia',role:'Contrata: '+(D.title||'Puesto'),company:D.company||'Oferta propia',note:D.url||'',desc:D.text.slice(0,6000)});cvLead=String(id);offerMode='list';draftOffer={title:'',company:'',text:'',url:''};save();busy='Oferta añadida. Ahora pulsa «Crear CV a medida».';render()};
   on('[data-cv]',b=>b.onclick=()=>{cvLead=b.dataset.cv;tab='cv';render()});
-  on('[data-p]',t=>t.oninput=()=>{S.profile[t.dataset.p]=t.value;save()});
+  on('[data-p]',t=>t.oninput=()=>{S.profile[t.dataset.p]=t.value;const bg=g('#cvgen');if(bg)bg.disabled=!!working()||!S.leads.find(x=>String(x.id)===String(cvLead))||!S.profile.name;save()});
   on('[data-cvf]',t=>t.oninput=()=>{f(cvLead).cv[t.dataset.cvf]=t.value;save()});
+  if(g('#pfoto'))g('#pfoto').onchange=e=>{const fl=e.target.files[0];if(!fl)return;if(fl.size>8e6){busy='La foto pesa demasiado (maximo 8 MB).';render();return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=240,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);S.profile.photo=c.toDataURL('image/jpeg',0.85);save();render()};im.onerror=()=>{busy='No se pudo leer la imagen.';render()};im.src=r.result};r.readAsDataURL(fl)};
+  if(g('#pfotoquitar'))g('#pfotoquitar').onclick=()=>{S.profile.photo='';save();render()};
   if(g('#cvfile')){
     if(cvFileObj&&!g('#cvfile').files.length){try{const dt=new DataTransfer();dt.items.add(cvFileObj);g('#cvfile').files=dt.files}catch(e){}}
+    g('#cvfile').onchange=e=>{const fl=e.target.files[0];if(!fl)return;cvFileObj=fl;cvFileName=fl.name;cvFileSt='elegido';render()};
     g('#cvnotes').oninput=e=>{cvNotes=e.target.value};
     g('#cvup').onclick=async()=>{const fl=g('#cvfile').files[0];if(!fl){busy='Selecciona primero un archivo.';render();return}
       if(fl.size>8e6){busy='El archivo pesa demasiado (máximo 8 MB).';render();return}
@@ -341,8 +346,9 @@ function bind(){
   }
   if(g('#cvsel')){
     g('#cvsel').onchange=e=>{cvLead=e.target.value;render()};
+    if(g('#cvlang'))g('#cvlang').onchange=e=>{cvLang=e.target.value};
     g('#cvgen').onclick=async()=>{const l=f(cvLead);busy='Creando el CV a medida… puede tardar un minuto';render();
-      try{const r=await fetch('/api/cv/generate',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,lead:{role:l.role,company:l.company,note:l.note,desc:l.desc}})});const j=await r.json();if(!r.ok)throw new Error(j.error);l.cv=j.cv;save();busy=''}catch(e){busy='Error: '+e.message}render()};
+      try{const r=await fetch('/api/cv/generate',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,lead:{role:l.role,company:l.company,note:l.note,desc:l.desc},idioma:cvLang})});const j=await r.json();if(!r.ok)throw new Error(j.error);l.cv=j.cv;save();busy=''}catch(e){busy='Error: '+e.message}render()};
     if(g('#cvpdf')){
       g('#cvpdf').onclick=async()=>{const l=f(cvLead);try{const r=await fetch('/api/cv/pdf',{method:'POST',headers:J,body:JSON.stringify({profile:S.profile,cv:l.cv})});if(!r.ok)throw new Error((await r.json()).error);const a=document.createElement('a');a.href=URL.createObjectURL(await r.blob());a.download=`CV-${S.profile.name||'candidato'}-${l.company}.pdf`.replace(/\s+/g,'-');a.click()}catch(e){busy='Error: '+e.message;render()}};
       g('#cvsend').onclick=async()=>{const l=f(cvLead),to=g('#cvto').value.trim();l.to=to;save();
@@ -357,6 +363,40 @@ function bind(){
   on('[data-book]',b=>b.onclick=()=>{const l=f(b.dataset.book),w=document.querySelector(`[data-when="${b.dataset.book}"]`).value;if(!w){busy='Elige día y hora para la reunión.';render();return}if(S.meetings.some(m=>m.when===w)&&!confirm('Ya tienes una reunión a esa hora. ¿Agendar igualmente?'))return;S.meetings.push({when:w,name:l.name,company:l.company,leadId:String(l.id)});l.status='booked';save();tab='meets';flash=true;setTimeout(()=>{flash=false;if(tab==='meets')render()},4000);render()});
 }
 pull(true).finally(render);
+/* bb-ajustes-ui */
+let engSt=null,setSt=null,ajMsg='',ajLoading=false;
+async function loadEng(){try{engSt=await(await fetch('/api/engines')).json()}catch(e){engSt={error:true}}render()}
+async function loadSet(){try{setSt=await(await fetch('/api/settings')).json()}catch(e){setSt={error:true}}render()}
+function ajHtml(){
+  if(!ajLoading){ajLoading=true;loadEng();loadSet()}
+  const e=engSt||{},s=setSt||{},sm=s.smtp||{};
+  const dot=v=>v===null||v===undefined?'⚪':v?'🟢':'🔴';
+  const row=(n,v,t)=>`<div class="mut">${dot(v)} <b>${n}</b> ${t||''}</div>`;
+  return `<div class="card"><b>Motores</b><div class="mut">Para que la app funcione necesita una IA encendida.</div>
+  ${row('Servidor de la app',engSt?!e.error:null)}
+  ${row('Ollama (IA local)',engSt?!!e.ollama:null,e.ollama?'':'apagado')}
+  ${row('Modelo '+esc(e.modelName||''),engSt?!!e.model:null,e.ollama&&!e.model?'no está descargado':'')}
+  ${e.disk===null||e.disk===undefined?'':row('Disco T5 EVO',!!e.disk,e.disk?'':'no conectado')}
+  ${row('Clave de IA en la nube',engSt?!!e.anthropicKey:null,e.anthropicKey?'':'sin clave')}
+  ${ajMsg?`<div class="warn" role="status">${esc(ajMsg)}</div>`:''}
+  <div class="row"><button type="button" data-aj="refresh">Actualizar</button><button type="button" class="pri" data-aj="start">Encender IA</button></div></div>
+  <div class="card"><b>Ajustes de IA y correo</b><div class="mut">Se guardan solo en este equipo. La clave nunca se muestra entera.</div>
+  <label for="ajprov">Proveedor de IA</label><select id="ajprov"><option value="ollama" ${s.provider==='ollama'?'selected':''}>Ollama (local)</option><option value="anthropic" ${s.provider==='anthropic'?'selected':''}>IA en la nube (con tu clave)</option></select>
+  <label for="ajkey">Clave de la IA en la nube ${s.hasKey?'(guardada '+esc(s.keyHint)+'; escribe otra para cambiarla)':''}</label><input id="ajkey" type="password" autocomplete="off" placeholder="tu clave de API">
+  <label for="ajmodel">Modelo de la IA en la nube</label><input id="ajmodel" value="${esc(s.model||'')}">
+  <label for="ajsh">Correo: servidor SMTP</label><input id="ajsh" value="${esc(sm.host||'')}">
+  <label for="ajsp">Correo: puerto</label><input id="ajsp" value="${esc(sm.port||'')}">
+  <label for="ajsu">Correo: usuario</label><input id="ajsu" value="${esc(sm.user||'')}">
+  <label for="ajsw">Correo: contraseña de aplicación ${sm.hasPass?'(guardada)':''}</label><input id="ajsw" type="password" autocomplete="off">
+  <div class="row"><button type="button" class="pri" data-aj="save">Guardar ajustes</button></div></div>`;
+}
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest&&ev.target.closest('[data-aj]');if(!b)return;const a=b.dataset.aj,v=id=>{const x=document.getElementById(id);return x?x.value:''};
+  if(a==='refresh'){ajMsg='';await loadEng();await loadSet()}
+  else if(a==='start'){try{const r=await fetch('/api/engines/start',{method:'POST',headers:J}),j=await r.json();ajMsg=j.msg||j.error||''}catch(e){ajMsg='No pude contactar con el servidor.'}render();setTimeout(loadEng,5000)}
+  else if(a==='save'){try{const body={provider:v('ajprov'),key:v('ajkey'),model:v('ajmodel'),smtp:{host:v('ajsh'),port:v('ajsp'),user:v('ajsu'),pass:v('ajsw')}};const r=await fetch('/api/settings',{method:'POST',headers:J,body:JSON.stringify(body)}),j=await r.json();ajMsg=r.ok?'Guardado ✓':'Error: '+(j.error||r.status);if(r.ok)setSt=j}catch(e){ajMsg='No pude guardar: '+e.message}render();loadEng()}
+});
+
 /* bb-select-hold: no redibujar la página mientras un desplegable está abierto */
 (()=>{const r=render;let hold=false,pend=false,tm=0;const rel=()=>{clearTimeout(tm);hold=false;if(pend){pend=false;r()}};
 document.addEventListener('focusin',e=>{if(e.target.tagName==='SELECT'){hold=true;clearTimeout(tm);tm=setTimeout(rel,20000)}},true);

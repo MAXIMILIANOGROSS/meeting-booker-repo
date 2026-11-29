@@ -26,14 +26,14 @@ before(async () => {
     win.addEventListener('error', e => errors.push(e.message)); win.addEventListener('unhandledrejection', e => errors.push('promesa: ' + e.reason));
   } });
   w = dom.window;
-  await until(() => $$('#nav button').length === 5, 'la navegación');
+  await until(() => $$('#nav button').length === 6, 'la navegación');
 });
 after(async () => { w?.close(); await stopAll(); f?.close(); });
 const skip = { skip: !JSDOM && 'jsdom no instalado (npm install)' };
 
 test('la página carga sin errores y pinta estadísticas y pestañas', skip, async () => {
   assert.equal($$('.st').length, 4); assert.equal($('#net').hidden, true);
-  assert.deepEqual($$('#nav button').map(b => b.getAttribute('role')), Array(5).fill('tab'));
+  assert.deepEqual($$('#nav button').map(b => b.getAttribute('role')), Array(6).fill('tab'));
   assert.deepEqual(errors, []);
 });
 
@@ -104,7 +104,7 @@ test('CV para cualquier oferta: pegar el texto, crear el CV y ver la compatibili
   tab('cv'); await until(() => $('[data-om="paste"]'), 'selector de origen'); assert.ok($$('.steps li').length === 4, 'ruta de 4 pasos');
   click($('[data-om="paste"]')); await until(() => $('#otext'), 'formulario de oferta pegada');
   click($('#ouse')); assert.match($('.warn[role="status"]').textContent, /texto completo/);
-  type($('[data-p="email"]'), 'eva@prueba.com'); type($('#otitle'), 'Backend Dev'); type($('#ocomp'), 'Omega'); type($('#otext'), 'Buscamos desarrollador backend con Go y Docker. '.repeat(4));
+  type($('[data-p="name"]'), 'Eva Prueba'); type($('[data-p="skills"]'), 'React, Node'); type($('[data-p="email"]'), 'eva@prueba.com'); type($('#otitle'), 'Backend Dev'); type($('#ocomp'), 'Omega'); type($('#otext'), 'Buscamos desarrollador backend con Go y Docker. '.repeat(4));
   click($('#ouse')); await until(() => $('#cvsel') && /Omega/.test($('#cvsel').selectedOptions[0]?.textContent || ''), 'oferta seleccionada');
   await until(() => !$('#cvgen').disabled, 'botón habilitado'); click($('#cvgen'));
   await until(() => /Compatibilidad de palabras clave/.test($('#view').textContent), 'compatibilidad ATS', 6000);

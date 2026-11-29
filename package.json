@@ -2,20 +2,61 @@
   "name": "booker-brody",
   "version": "1.1.0",
   "description": "Booker Brody: busca empresas que contratan, redacta mensajes y crea un CV a medida de cada oferta. Tú apruebas y envías.",
-  "main": "server.js",
+  "main": "electron/booker-brody-main.js",
   "license": "MIT",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test tests/server.test.js tests/frontend.test.js",
-    "check": "node --check server.js"
+    "test": "node --test tests/server.test.js tests/frontend.test.js tests/ollama-contexto.test.js tests/ajustes.test.js",
+    "check": "node --check server.js",
+    "app": "electron .",
+    "instalador": "electron-builder --publish never"
   },
-  "engines": { "node": ">=20.16.0" },
+  "engines": {
+    "node": ">=20.16.0"
+  },
   "dependencies": {
     "mammoth": "^1.13.0",
     "nodemailer": "^10.3.1",
     "pdf-parse": "^2.4.5",
     "pdfkit": "^0.20.2"
   },
-  "devDependencies": { "jsdom": "^30.1.3" }
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^30.1.3"
+  },
+  "author": "Maximiliano Olmos",
+  "build": {
+    "appId": "com.bookerbrody.app",
+    "productName": "Booker Brody",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "server.js",
+      "public/**",
+      "electron/**",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
 }
