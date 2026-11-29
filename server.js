@@ -58,7 +58,7 @@ function normalizeState(s) {
   return {
     icp: str(s.icp), me: str(s.me), avail: str(s.avail),
     leads: (s.leads || []).map(normLead), meetings: (s.meetings || []).map(normMeeting),
-    profile: s.profile === undefined ? { ...PROFILE } : Object.fromEntries(PROFILE_KEYS.map(k => [k, str(s.profile[k], 6000)])),
+    profile: s.profile === undefined ? { ...PROFILE } : Object.assign(Object.fromEntries(PROFILE_KEYS.map(k => [k, str(s.profile[k], 6000)])), { photo: (typeof s.profile.photo === 'string' && s.profile.photo.length <= 150000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s.profile.photo)) ? s.profile.photo : '' }),
     auto: { on: a.on === true, hours: num(a.hours, 1, 168, d.hours), q: str(a.q, 300) || (a.q === undefined ? d.q : ''), region: a.region === undefined ? d.region : str(a.region, 40), seniority: str(a.seniority, 40), days: Math.round(num(a.days, 1, 365, d.days)), last: num(a.last, 0, Number.MAX_SAFE_INTEGER, 0), msg: str(a.msg, 500) },
   };
 }
@@ -72,7 +72,8 @@ function buildPdf(p, cv) {
   const bufs = []; doc.on('data', d => bufs.push(d));
   const done = new Promise((res, rej) => { doc.on('end', () => res(Buffer.concat(bufs))); doc.on('error', rej); });
   const NAVY = '#102B49', W = doc.page.width - 96;
-  doc.font('Helvetica-Bold').fontSize(22).fillColor(NAVY).text(clean(p.name) || ' ');
+  try { if (typeof p.photo === 'string' && p.photo.startsWith('data:image/jpeg;base64,')) { const y0 = doc.y, x0 = doc.x; doc.image(Buffer.from(p.photo.split(',')[1], 'base64'), 48 + W - 72, 48, { fit: [72, 72] }); doc.x = x0; doc.y = y0; } } catch (e) {}
+  doc.font('Helvetica-Bold').fontSize(22).fillColor(NAVY).text(clean(p.name) || ' ', { width: p.photo ? W - 84 : W });
   const ti = cv.titular || p.title; if (ti) doc.font('Helvetica').fontSize(12).fillColor('#555').text(clean(ti));
   doc.fontSize(9.5).text(clean([p.email, p.phone, p.location].filter(Boolean).join('  |  ')));
   if (p.links) doc.text(clean(p.links));
