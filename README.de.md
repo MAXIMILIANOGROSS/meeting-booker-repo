@@ -25,6 +25,8 @@
 
 <img src="docs/assets/ui/stats-de.svg" alt="stats" width="100%">
 
+<div align="center"><img src="docs/assets/booker-brody.webp" alt="BOOKER BRODY" width="100%"></div>
+
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-de-2.svg" alt="FUNKTIONEN" width="100%">

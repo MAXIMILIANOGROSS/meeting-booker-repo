@@ -36,7 +36,7 @@ CMD = "git clone https://github.com/MAXIMILIANOGROSS/meeting-booker-repo.git\ncd
 SPEC = dict(main="es", ui="docs/assets/ui", title=["BOOKER", "BRODY"], private=False, org="Island Crew",
  imgs=[A + "hero-paisaje.jpg", SH + "leads.jpg", SH + "cv.jpg", A + "hero-marte.jpg", SH + "approve.jpg"],
  gallery=[SH + "leads.jpg", SH + "approve.jpg", SH + "replies.jpg", SH + "meets.jpg", SH + "cv.jpg", A + "hero-booker.png"],
- badges=B, stat_vals=["5", "9", "30", "127.0.0.1"], foot_img="public/assets/booker-brody/mascot/booker-principal-512.webp", foot_w=120, cmd=CMD,
+ badges=B, stat_vals=["5", "9", "30", "127.0.0.1"], foot_img="public/assets/booker-brody/mascot/booker-principal-512.webp", foot_w=120, cmd=CMD, anim=A + "booker-brody.webp",
  stack=[("Node.js", "22 LTS", "339933", "nodedotjs"), ("Ollama", "qwen2.5:7b", "000000", "ollama"), ("PDFKit", "CV PDF", "E34F26", None), ("Mammoth", "DOCX", "2B579A", None), ("Nodemailer", "SMTP", "0F9DCE", None), ("jsdom", "tests", "F7DF1E", None), ("GitHub Actions", "CI", "2088FF", "githubactions")],
  t={})
 
