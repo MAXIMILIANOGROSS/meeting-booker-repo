@@ -10,3 +10,4 @@ PITCH = {'de': (['Du suchst Arbeit und niemand antwortet?', 'Kunden gewinnen, oh
  'pt': (['Procuras trabalho e ninguém te responde?', 'Queres clientes sem passar o dia a enviar e-mails?', 'Fá-lo com o Booker Brody.'], ['EMPRESAS A CONTRATAR', 'CV À MEDIDA', 'REUNIÕES', 'TU APROVAS']),
  'ru': (['Ищешь работу, а тебе никто не отвечает?', 'Хочешь клиентов, не рассылая письма весь день?', 'Сделай это с Booker Brody.'], ['КОМПАНИИ С ВАКАНСИЯМИ', 'РЕЗЮМЕ ПОД ВАКАНСИЮ', 'ВСТРЕЧИ', 'ТЫ ОДОБРЯЕШЬ']),
  'zh': (['在找工作却没人回复？', '想获得客户，又不想整天发邮件？', '交给 Booker Brody。'], ['正在招聘的公司', '定制简历', '会议', '由你批准'])}
+THEME = 'mars'
