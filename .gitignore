@@ -6,3 +6,10 @@ data.json.danado-*
 .DS_Store
 ._*
 *.log
+
+# archivos del Mac y copias de seguridad locales
+._*
+.DS_Store
+*.antes
+*.antes-*
+*.copia-antes-*

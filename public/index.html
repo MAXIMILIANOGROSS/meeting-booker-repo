@@ -61,7 +61,7 @@ main{position:relative;z-index:1}
 :root:root:root{color-scheme:dark;--bg:#0a1a2c;--fg:#eaf4f8;--card:rgba(11,31,54,.78);--mut:#a9bfcd;--bd:rgba(72,197,201,.32);--ac:#FFB43B;--ok:#48C5C9;--glow:0 0 0 1px rgba(72,197,201,.16),0 10px 34px rgba(0,0,0,.35),0 0 22px rgba(72,197,201,.09)}
 html body{background:linear-gradient(180deg,rgba(5,14,26,.80),rgba(5,14,26,.58)),url(/assets/booker-brody/backgrounds/marte-1600.webp) center/cover fixed #0a1a2c}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(rgba(72,197,201,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(72,197,201,.055) 1px,transparent 1px);background-size:38px 38px;-webkit-mask-image:linear-gradient(#000,transparent 88%);mask-image:linear-gradient(#000,transparent 88%)}
-.card,.st,.warn,.brand,.foot,.guide,.steps li,#view>.mut{background:var(--card)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--bd);box-shadow:var(--glow);color:var(--fg)}
+.card,.st,.warn,.brand,.foot,.guide,.steps li,#view>.mut{background:var(--card)!important;border:1px solid var(--bd);box-shadow:var(--glow);color:var(--fg)}
 .brand{border-top:2px solid var(--teal)}.brand .sub,.mut,label{color:var(--mut)}
 h1{background:linear-gradient(90deg,#fff,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
 button{background:rgba(255,255,255,.06);color:var(--fg);border:1px solid var(--bd)}button:hover:not(:disabled){border-color:var(--teal);box-shadow:0 0 14px rgba(72,197,201,.3)}
@@ -186,13 +186,19 @@ const nextHint=()=>{const L=S.leads;
   return 'Aquí ves tus entrevistas y reuniones. Puedes llevarlas a tu calendario con el archivo .ics.'};
 const guideHtml=()=>(tab==='cv'?stepsCv():`<div class="guide" role="note"><b>Siguiente paso:</b> ${nextHint()}</div>`)+`<details class="help"><summary>¿Qué significan estas palabras?</summary><p><b>Lead</b>: una empresa a la que podrías escribir.</p><p><b>Encaje</b>: de 0 a 100, cuánto se parece esa empresa a lo que ofreces.</p><p><b>ATS</b>: el programa que filtra CV en muchas empresas; busca las palabras clave de la oferta.</p><p><b>CV a medida</b>: tu CV reordenado para cada oferta. Solo usa lo que tú has escrito: no inventa nada.</p></details>`;
 let flash=false,cvLead='',slide=0;const working=()=>/…|puede tardar/.test(busy);const arr=x=>Array.isArray(x)?x:[],J={'Content-Type':'application/json'};const M='/assets/booker-brody/mascot/';
+/* archivo del CV: se recuerda y se muestra aunque la página se repinte */
+let cvFileName='',cvFileSt='',cvFileObj=null;try{cvFileName=localStorage.getItem('bb_cvfile')||'';cvFileSt=cvFileName?'ok':''}catch(e){}
+/* contador de espera: que se vea que la IA sigue trabajando */
+let _bs=0,_bl='';setInterval(()=>{const el=document.querySelector('#view .warn[role="status"]');if(!el||!working()){_bs=0;_bl='';return}
+  if(busy!==_bl){_bl=busy;_bs=Date.now()}const s=Math.floor((Date.now()-_bs)/1000);
+  el.textContent=busy+' · '+s+' s'+(s>=60?' · el modelo local tarda al cargar, no cierres esta página':'')},1000);
 const PK=['name','title','email','phone','location','links','summary','skills','experience','education','languages','projects'];
 let cvNotes='',cvQs=[];
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>ko(new Error('No se pudo leer el archivo'));r.readAsDataURL(f)});
 async function parseInto(body){const r=await fetch('/api/cv/parse',{method:'POST',headers:J,body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Error del servidor');
   const P=S.profile;for(const k of PK)if(j.profile&&j.profile[k])P[k]=j.profile[k];cvQs=arr(j.preguntas);save();busy='Perfil rellenado. Revisa y corrige los campos de abajo antes de crear el CV.'}
 const startCard=()=>`<div class="card"><b>Paso 1 · Crea tu perfil base</b><div class="mut">Sube tu CV o créalo desde cero. Después puedes corregir todo a mano.</div>
-<label for="cvfile">A) Subir mi CV actual (PDF con texto, DOCX o TXT)</label><input type="file" id="cvfile" accept=".pdf,.docx,.txt,.md"><div class="row"><button id="cvup" ${working()?'disabled':''}>Leer mi CV y rellenar el perfil</button></div>
+<label for="cvfile">A) Subir mi CV actual (PDF con texto, DOCX o TXT)</label><input type="file" id="cvfile" accept=".pdf,.docx,.txt,.md">${cvFileName?'<div class="mut" id="cvfname">📄 Archivo: <b>'+esc(cvFileName)+'</b>'+(cvFileSt==='ok'?' · leído ✓':cvFileSt==='err'?' · no se pudo leer':cvFileSt==='elegido'?' · elegido: ahora pulsa «Leer mi CV»':' · leyendo…')+'</div>':''}<div class="row"><button id="cvup" ${working()?'disabled':''}>Leer mi CV y rellenar el perfil</button></div>
 <label for="cvnotes">B) Crear desde cero: cuenta tu trayectoria con tus palabras (estudios, trabajos, proyectos, idiomas…)</label><textarea id="cvnotes" placeholder="Ej.: Estudié… trabajé 2 años en… hice una app que…">${esc(cvNotes)}</textarea><div class="row"><button id="cvscratch" ${working()?'disabled':''}>Crear mi perfil con IA</button></div>
 ${cvQs.length?`<div class="warn" role="note"><b>Para mejorar tu CV, añade:</b><br>${cvQs.map(q=>'• '+esc(q)).join('<br>')}</div>`:''}</div>`;
 const empty=(t,img='booker-principal-160')=>`<div class="card empty"><img src="${M}${img.endsWith('360')?img+'.webp':img+'.webp'}" alt="" loading="lazy"><p>${t}</p></div>`;
@@ -216,9 +222,9 @@ return `<div class="car"><div class="carhead"><span id="cnt">Paso 1 de ${n}</spa
 <div class="trk">${st.map((s,i)=>`<section class="sl"><div class="stepn">Paso ${i+1} · ${esc(s.n)}</div>${s.h}</section>`).join('')}</div>
 <div class="carnav"><button type="button" id="cprev">← Anterior</button><div class="dots">${st.map((s,i)=>`<button type="button" class="dot ${s.ok?'done':''}" data-goto="${i}" aria-label="Paso ${i+1}: ${esc(s.n)}"></button>`).join('')}</div><button type="button" class="pri" id="cnext">Siguiente →</button></div></div>`}
 function carBind(){const t=document.querySelector('.trk');if(!t)return;const n=t.children.length,q=s=>document.querySelector(s),pitch=()=>(t.children[1].offsetLeft-t.children[0].offsetLeft)||1;
-const upd=()=>{q('#cnt').textContent='Paso '+(slide+1)+' de '+n;q('#bar').style.width=((slide+1)/n*100)+'%';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===slide));q('#cprev').disabled=slide===0;q('#cnext').disabled=slide===n-1};
+const upd=()=>{if(!q('#cnt')||!q('#bar')||!q('#cprev')||!q('#cnext'))return;q('#cnt').textContent='Paso '+(slide+1)+' de '+n;q('#bar').style.width=((slide+1)/n*100)+'%';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===slide));q('#cprev').disabled=slide===0;q('#cnext').disabled=slide===n-1};
 const go=(i,smooth)=>{i=Math.max(0,Math.min(n-1,i));slide=i;const x=t.children[i].offsetLeft;if(typeof t.scrollTo==='function')t.scrollTo({left:x,behavior:smooth?'smooth':'auto'});else t.scrollLeft=x;upd()};
-go(slide,false);window.onresize=()=>go(slide,false);
+go(slide,false);window.onresize=()=>{if(document.body.contains(t))go(slide,false)};
 t.onscroll=()=>{const i=Math.round(t.scrollLeft/pitch());if(i!==slide){slide=i;upd()}};
 q('#cprev').onclick=()=>go(slide-1,true);q('#cnext').onclick=()=>go(slide+1,true);
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(+b.dataset.goto,true));
@@ -323,11 +329,13 @@ function bind(){
   on('[data-p]',t=>t.oninput=()=>{S.profile[t.dataset.p]=t.value;save()});
   on('[data-cvf]',t=>t.oninput=()=>{f(cvLead).cv[t.dataset.cvf]=t.value;save()});
   if(g('#cvfile')){
+    if(cvFileObj&&!g('#cvfile').files.length){try{const dt=new DataTransfer();dt.items.add(cvFileObj);g('#cvfile').files=dt.files}catch(e){}}
+    g('#cvfile').onchange=e=>{const fl=e.target.files[0];if(!fl)return;cvFileObj=fl;cvFileName=fl.name;cvFileSt='elegido';render()};
     g('#cvnotes').oninput=e=>{cvNotes=e.target.value};
     g('#cvup').onclick=async()=>{const fl=g('#cvfile').files[0];if(!fl){busy='Selecciona primero un archivo.';render();return}
       if(fl.size>8e6){busy='El archivo pesa demasiado (máximo 8 MB).';render();return}
-      busy='Leyendo tu CV… puede tardar';render();
-      try{await parseInto({name:fl.name,data:await b64(fl)})}catch(e){busy='Error: '+e.message}render()};
+      cvFileObj=fl;cvFileName=fl.name;cvFileSt='leyendo';busy='Leyendo tu CV… puede tardar';render();
+      try{await parseInto({name:fl.name,data:await b64(fl)});cvFileName=fl.name;cvFileSt='ok';try{localStorage.setItem('bb_cvfile',fl.name)}catch(e){}}catch(e){cvFileSt='err';busy='Error: '+e.message}render()};
     g('#cvscratch').onclick=async()=>{if(cvNotes.trim().length<30){busy='Cuéntame un poco más (unas líneas).';render();return}
       busy='Creando tu perfil… puede tardar';render();
       try{await parseInto({text:cvNotes,mode:'notes'})}catch(e){busy='Error: '+e.message}render()};
@@ -350,4 +358,10 @@ function bind(){
   on('[data-book]',b=>b.onclick=()=>{const l=f(b.dataset.book),w=document.querySelector(`[data-when="${b.dataset.book}"]`).value;if(!w){busy='Elige día y hora para la reunión.';render();return}if(S.meetings.some(m=>m.when===w)&&!confirm('Ya tienes una reunión a esa hora. ¿Agendar igualmente?'))return;S.meetings.push({when:w,name:l.name,company:l.company,leadId:String(l.id)});l.status='booked';save();tab='meets';flash=true;setTimeout(()=>{flash=false;if(tab==='meets')render()},4000);render()});
 }
 pull(true).finally(render);
+/* bb-select-hold: no redibujar la página mientras un desplegable está abierto */
+(()=>{const r=render;let hold=false,pend=false,tm=0;const rel=()=>{clearTimeout(tm);hold=false;if(pend){pend=false;r()}};
+document.addEventListener('focusin',e=>{if(e.target.tagName==='SELECT'){hold=true;clearTimeout(tm);tm=setTimeout(rel,20000)}},true);
+document.addEventListener('focusout',e=>{if(e.target.tagName==='SELECT')setTimeout(rel,0)},true);
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')setTimeout(rel,0)},true);
+render=function(){if(hold){pend=true;return}r()};})();
 </script></body></html>
