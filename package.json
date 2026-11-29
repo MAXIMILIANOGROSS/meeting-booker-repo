@@ -1,6 +1,6 @@
 {
   "name": "booker-brody",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Booker Brody: busca empresas que contratan, redacta mensajes y crea un CV a medida de cada oferta. Tú apruebas y envías.",
   "main": "electron/booker-brody-main.js",
   "license": "MIT",
