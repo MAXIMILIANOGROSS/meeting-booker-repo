@@ -4,7 +4,7 @@
 cd "$(dirname "$0")" || exit 1
 CARPETA="$(pwd)"
 PUERTO="${PUERTO:-3000}"
-MODELOS="${BB_MODELOS:-/Volumes/T5 EVO/ollama-models}"
+MODELOS="${BB_MODELOS:-/Volumes/T5 EVO/IslandCrew/ollama_models}"
 MODELO="${BB_MODELO:-qwen2.5:7b}"
 OLLAMA_PID=""; NODE_PID=""
 
