@@ -5,7 +5,7 @@
 <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs><rect x="10" y="10" width="233" height="110" rx="12" fill="url(#bg)" stroke="#00D9FF" stroke-width="2"/>
 <rect x="10" y="10" width="233" height="110" rx="12" fill="url(#px)"/>
-<text x="126" y="66" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="32" font-weight="800" fill="#00D9FF" filter="url(#glow)">5</text>
+<text x="126" y="66" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="32" font-weight="800" fill="#00D9FF" filter="url(#glow)">6</text>
 <text x="126" y="96" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#E8F1FF" letter-spacing="1.5">PESTAÑAS DE TRABAJO</text><rect x="257" y="10" width="233" height="110" rx="12" fill="url(#bg)" stroke="#873DFF" stroke-width="2"/>
 <rect x="257" y="10" width="233" height="110" rx="12" fill="url(#px)"/>
 <text x="373" y="66" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="32" font-weight="800" fill="#873DFF" filter="url(#glow)">9</text>

@@ -21,7 +21,7 @@
 
 ## ✨ Qué es
 
-**Booker Brody** es tu asistente de búsqueda de trabajo y clientes, con la mascota Booker guiándote paso a paso. Busca empresas con ofertas recientes, puntúa cuánto encajas, redacta el mensaje, clasifica las respuestas, lleva tu agenda de reuniones y crea un **CV a medida de cada oferta**, con comprobación ATS y PDF. Todo corre en **tu ordenador**: tus datos no salen de tu carpeta y nada se envía sin que tú lo apruebes.
+**Booker Brody** es tu asistente de búsqueda de trabajo y clientes, con la mascota Booker guiándote paso a paso. Busca empresas con ofertas recientes, puntúa cuánto encajas, redacta el mensaje, clasifica las respuestas, lleva tu agenda de reuniones y crea un **CV a medida de cada oferta**, con comprobación ATS y PDF. Todo corre en **tu ordenador**: tus datos no salen de tu carpeta y nada se envía sin que tú lo apruebes. Novedades: foto en el CV, CV en español, inglés o alemán, pestaña **Ajustes** con el estado de Ollama, botón «Encender IA», clave de la IA en la nube y correo SMTP, y arranque con un solo clic (`iniciar-booker-brody.sh`).
 
 <img src="docs/assets/ui/stats-es.svg" alt="stats" width="100%">
 
@@ -152,7 +152,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/shots/leads.jpg" alt="1 · Leads: carrusel de 9 pasos"><br><sub><b>1 · Leads: carrusel de 9 pasos</b></sub></td><td width="50%"><img src="docs/assets/shots/approve.jpg" alt="2 · Aprobar: borradores listos"><br><sub><b>2 · Aprobar: borradores listos</b></sub></td></tr>
 <tr><td width="50%"><img src="docs/assets/shots/replies.jpg" alt="3 · Respuestas: la IA lee la intención"><br><sub><b>3 · Respuestas: la IA lee la intención</b></sub></td><td width="50%"><img src="docs/assets/shots/meets.jpg" alt="4 · Reuniones: agenda semanal"><br><sub><b>4 · Reuniones: agenda semanal</b></sub></td></tr>
-<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Mi CV: perfil, oferta, CV y envío"><br><sub><b>5 · Mi CV: perfil, oferta, CV y envío</b></sub></td><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, la mascota"><br><sub><b>Booker, la mascota</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Mi CV: perfil, oferta, CV y envío"><br><sub><b>5 · Mi CV: perfil, oferta, CV y envío</b></sub></td><td width="50%"><img src="docs/assets/shots/ajustes.jpg" alt="6 · Ajustes: motores de IA y correo"><br><sub><b>6 · Ajustes: motores de IA y correo</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, la mascota"><br><sub><b>Booker, la mascota</b></sub></td><td width="50%"><img src="public/assets/booker-brody/mascot/booker-celebrando-360.webp" alt="Booker, la mascota"><br><sub><b>Booker, la mascota</b></sub></td></tr>
 </table>
 
 <a id="a-stack"></a>

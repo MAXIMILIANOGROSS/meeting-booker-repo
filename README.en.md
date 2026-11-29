@@ -21,7 +21,7 @@
 
 ## ✨ What it is
 
-**Booker Brody** is your job and client search assistant, with Booker the mascot guiding you step by step. It finds companies with recent job offers, scores how well you fit, drafts the message, classifies replies, keeps your meeting agenda and builds a **CV tailored to each offer**, with an ATS check and PDF. Everything runs on **your computer**: your data never leaves your folder and nothing is sent without your approval.
+**Booker Brody** is your job and client search assistant, with Booker the mascot guiding you step by step. It finds companies with recent job offers, scores how well you fit, drafts the message, classifies replies, keeps your meeting agenda and builds a **CV tailored to each offer**, with an ATS check and PDF. Everything runs on **your computer**: your data never leaves your folder and nothing is sent without your approval. New: photo on the CV, CVs in Spanish, English or German, a **Settings** tab showing Ollama's status with a «Turn on AI» button, the cloud AI key and SMTP email, and one-click start (`iniciar-booker-brody.sh`).
 
 <img src="docs/assets/ui/stats-en.svg" alt="stats" width="100%">
 
@@ -152,7 +152,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/shots/leads.jpg" alt="1 · Leads: 9-step carousel"><br><sub><b>1 · Leads: 9-step carousel</b></sub></td><td width="50%"><img src="docs/assets/shots/approve.jpg" alt="2 · Approve: drafts ready"><br><sub><b>2 · Approve: drafts ready</b></sub></td></tr>
 <tr><td width="50%"><img src="docs/assets/shots/replies.jpg" alt="3 · Replies: the AI reads the intent"><br><sub><b>3 · Replies: the AI reads the intent</b></sub></td><td width="50%"><img src="docs/assets/shots/meets.jpg" alt="4 · Meetings: weekly agenda"><br><sub><b>4 · Meetings: weekly agenda</b></sub></td></tr>
-<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · My CV: profile, offer, CV and sending"><br><sub><b>5 · My CV: profile, offer, CV and sending</b></sub></td><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, the mascot"><br><sub><b>Booker, the mascot</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · My CV: profile, offer, CV and sending"><br><sub><b>5 · My CV: profile, offer, CV and sending</b></sub></td><td width="50%"><img src="docs/assets/shots/ajustes.jpg" alt="6 · Settings: AI engines and email"><br><sub><b>6 · Settings: AI engines and email</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, the mascot"><br><sub><b>Booker, the mascot</b></sub></td><td width="50%"><img src="public/assets/booker-brody/mascot/booker-celebrando-360.webp" alt="Booker, the mascot"><br><sub><b>Booker, the mascot</b></sub></td></tr>
 </table>
 
 <a id="a-stack"></a>

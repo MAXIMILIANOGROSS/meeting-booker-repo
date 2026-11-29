@@ -21,7 +21,7 @@
 
 ## ✨ Co to jest
 
-**Booker Brody** to twój asystent w szukaniu pracy i klientów, a maskotka Booker prowadzi cię krok po kroku. Szuka firm z aktualnymi ofertami, ocenia twoje dopasowanie, pisze wiadomość, klasyfikuje odpowiedzi, prowadzi kalendarz spotkań i tworzy **CV dopasowane do każdej oferty** ze sprawdzeniem ATS i PDF. Wszystko działa na **twoim komputerze**: dane nie opuszczają twojego folderu i nic nie zostaje wysłane bez twojej zgody.
+**Booker Brody** to twój asystent w szukaniu pracy i klientów, a maskotka Booker prowadzi cię krok po kroku. Szuka firm z aktualnymi ofertami, ocenia twoje dopasowanie, pisze wiadomość, klasyfikuje odpowiedzi, prowadzi kalendarz spotkań i tworzy **CV dopasowane do każdej oferty** ze sprawdzeniem ATS i PDF. Wszystko działa na **twoim komputerze**: dane nie opuszczają twojego folderu i nic nie zostaje wysłane bez twojej zgody. Nowości: zdjęcie w CV, CV po hiszpańsku, angielsku lub niemiecku, zakładka **Ustawienia** ze stanem Ollamy i przyciskiem „Włącz AI”, kluczem AI w chmurze i pocztą SMTP oraz start jednym kliknięciem (`iniciar-booker-brody.sh`).
 
 <img src="docs/assets/ui/stats-pl.svg" alt="stats" width="100%">
 
@@ -152,7 +152,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/shots/leads.jpg" alt="1 · Leady: karuzela 9 kroków"><br><sub><b>1 · Leady: karuzela 9 kroków</b></sub></td><td width="50%"><img src="docs/assets/shots/approve.jpg" alt="2 · Zatwierdź: gotowe szkice"><br><sub><b>2 · Zatwierdź: gotowe szkice</b></sub></td></tr>
 <tr><td width="50%"><img src="docs/assets/shots/replies.jpg" alt="3 · Odpowiedzi: AI czyta intencję"><br><sub><b>3 · Odpowiedzi: AI czyta intencję</b></sub></td><td width="50%"><img src="docs/assets/shots/meets.jpg" alt="4 · Spotkania: kalendarz tygodniowy"><br><sub><b>4 · Spotkania: kalendarz tygodniowy</b></sub></td></tr>
-<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Moje CV: profil, oferta, CV i wysyłka"><br><sub><b>5 · Moje CV: profil, oferta, CV i wysyłka</b></sub></td><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, maskotka"><br><sub><b>Booker, maskotka</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Moje CV: profil, oferta, CV i wysyłka"><br><sub><b>5 · Moje CV: profil, oferta, CV i wysyłka</b></sub></td><td width="50%"><img src="docs/assets/shots/ajustes.jpg" alt="6 · Ustawienia: silniki AI i e-mail"><br><sub><b>6 · Ustawienia: silniki AI i e-mail</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, maskotka"><br><sub><b>Booker, maskotka</b></sub></td><td width="50%"><img src="public/assets/booker-brody/mascot/booker-celebrando-360.webp" alt="Booker, maskotka"><br><sub><b>Booker, maskotka</b></sub></td></tr>
 </table>
 
 <a id="a-stack"></a>

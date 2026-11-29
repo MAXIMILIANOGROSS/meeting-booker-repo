@@ -21,7 +21,7 @@
 
 ## ✨ Was es ist
 
-**Booker Brody** ist dein Assistent für die Job- und Kundensuche, mit dem Maskottchen Booker, das dich Schritt für Schritt führt. Er findet Firmen mit aktuellen Stellen, bewertet deine Passung, entwirft die Nachricht, ordnet Antworten ein, führt deinen Terminkalender und erstellt einen **auf jede Stelle zugeschnittenen Lebenslauf** mit ATS-Prüfung und PDF. Alles läuft auf **deinem Computer**: deine Daten verlassen deinen Ordner nie, und nichts wird ohne deine Freigabe gesendet.
+**Booker Brody** ist dein Assistent für die Job- und Kundensuche, mit dem Maskottchen Booker, das dich Schritt für Schritt führt. Er findet Firmen mit aktuellen Stellen, bewertet deine Passung, entwirft die Nachricht, ordnet Antworten ein, führt deinen Terminkalender und erstellt einen **auf jede Stelle zugeschnittenen Lebenslauf** mit ATS-Prüfung und PDF. Alles läuft auf **deinem Computer**: deine Daten verlassen deinen Ordner nie, und nichts wird ohne deine Freigabe gesendet. Neu: Foto im Lebenslauf, Lebensläufe auf Spanisch, Englisch oder Deutsch, ein Tab **Einstellungen** mit Ollama-Status und Knopf „KI einschalten“, Schlüssel der Cloud-KI und SMTP-E-Mail sowie Start mit einem Klick (`iniciar-booker-brody.sh`).
 
 <img src="docs/assets/ui/stats-de.svg" alt="stats" width="100%">
 
@@ -152,7 +152,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/shots/leads.jpg" alt="1 · Leads: Karussell mit 9 Schritten"><br><sub><b>1 · Leads: Karussell mit 9 Schritten</b></sub></td><td width="50%"><img src="docs/assets/shots/approve.jpg" alt="2 · Freigeben: fertige Entwürfe"><br><sub><b>2 · Freigeben: fertige Entwürfe</b></sub></td></tr>
 <tr><td width="50%"><img src="docs/assets/shots/replies.jpg" alt="3 · Antworten: die KI liest die Absicht"><br><sub><b>3 · Antworten: die KI liest die Absicht</b></sub></td><td width="50%"><img src="docs/assets/shots/meets.jpg" alt="4 · Termine: Wochenkalender"><br><sub><b>4 · Termine: Wochenkalender</b></sub></td></tr>
-<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Mein CV: Profil, Angebot, CV und Versand"><br><sub><b>5 · Mein CV: Profil, Angebot, CV und Versand</b></sub></td><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, das Maskottchen"><br><sub><b>Booker, das Maskottchen</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · Mein CV: Profil, Angebot, CV und Versand"><br><sub><b>5 · Mein CV: Profil, Angebot, CV und Versand</b></sub></td><td width="50%"><img src="docs/assets/shots/ajustes.jpg" alt="6 · Einstellungen: KI-Motoren und E-Mail"><br><sub><b>6 · Einstellungen: KI-Motoren und E-Mail</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/hero-booker.png" alt="Booker, das Maskottchen"><br><sub><b>Booker, das Maskottchen</b></sub></td><td width="50%"><img src="public/assets/booker-brody/mascot/booker-celebrando-360.webp" alt="Booker, das Maskottchen"><br><sub><b>Booker, das Maskottchen</b></sub></td></tr>
 </table>
 
 <a id="a-stack"></a>

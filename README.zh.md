@@ -21,7 +21,7 @@
 
 ## ✨ 简介
 
-**Booker Brody** 是你的求职和找客户助手，吉祥物 Booker 会一步步引导你。它查找近期发布职位的公司，为你的匹配度打分，起草消息，分类回复，管理会面日程，并为 **每个职位定制简历**，附带 ATS 检查和 PDF。一切都在 **你的电脑上** 运行：数据不会离开你的文件夹，未经你批准什么都不会发送。
+**Booker Brody** 是你的求职和找客户助手，吉祥物 Booker 会一步步引导你。它查找近期发布职位的公司，为你的匹配度打分，起草消息，分类回复，管理会面日程，并为 **每个职位定制简历**，附带 ATS 检查和 PDF。一切都在 **你的电脑上** 运行：数据不会离开你的文件夹，未经你批准什么都不会发送。 新功能：简历照片；西班牙语、英语或德语简历；**设置** 标签页可查看 Ollama 状态，带「开启 AI」按钮、云端 AI 密钥和 SMTP 邮件；一键启动（`iniciar-booker-brody.sh`）。
 
 <img src="docs/assets/ui/stats-zh.svg" alt="stats" width="100%">
 
@@ -152,7 +152,8 @@ flowchart LR
 <table>
 <tr><td width="50%"><img src="docs/assets/shots/leads.jpg" alt="1 · 线索：9 步轮播"><br><sub><b>1 · 线索：9 步轮播</b></sub></td><td width="50%"><img src="docs/assets/shots/approve.jpg" alt="2 · 批准：草稿已就绪"><br><sub><b>2 · 批准：草稿已就绪</b></sub></td></tr>
 <tr><td width="50%"><img src="docs/assets/shots/replies.jpg" alt="3 · 回复：AI 识别意图"><br><sub><b>3 · 回复：AI 识别意图</b></sub></td><td width="50%"><img src="docs/assets/shots/meets.jpg" alt="4 · 会面：每周日程"><br><sub><b>4 · 会面：每周日程</b></sub></td></tr>
-<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · 我的简历：资料、职位、简历与发送"><br><sub><b>5 · 我的简历：资料、职位、简历与发送</b></sub></td><td width="50%"><img src="docs/assets/hero-booker.png" alt="吉祥物 Booker"><br><sub><b>吉祥物 Booker</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/shots/cv.jpg" alt="5 · 我的简历：资料、职位、简历与发送"><br><sub><b>5 · 我的简历：资料、职位、简历与发送</b></sub></td><td width="50%"><img src="docs/assets/shots/ajustes.jpg" alt="6 · 设置：AI 引擎与邮件"><br><sub><b>6 · 设置：AI 引擎与邮件</b></sub></td></tr>
+<tr><td width="50%"><img src="docs/assets/hero-booker.png" alt="吉祥物 Booker"><br><sub><b>吉祥物 Booker</b></sub></td><td width="50%"><img src="public/assets/booker-brody/mascot/booker-celebrando-360.webp" alt="吉祥物 Booker"><br><sub><b>吉祥物 Booker</b></sub></td></tr>
 </table>
 
 <a id="a-stack"></a>
